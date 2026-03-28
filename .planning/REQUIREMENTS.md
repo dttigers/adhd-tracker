@@ -1,0 +1,144 @@
+# Requirements: ADHD Tracker
+
+**Defined:** 2026-03-28
+**Core Value:** Help the user understand how they operate with ADHD so they can work with their brain, not against it.
+
+## v1.0 Requirements
+
+Requirements for v1.0 Core Self-Discovery Loop. Each maps to roadmap phases.
+
+### Product Foundation
+
+- [ ] **FOUND-01**: App enforces anti-shame UX rules — no streaks, no absence language, no empty calendar grids, no "you missed" notifications
+- [ ] **FOUND-02**: ADHD-specific prompt categories are defined (executive function, emotional regulation, hyperfocus, RSD, sensory, time blindness)
+- [ ] **FOUND-03**: Design system established with NativeWind — color palette, typography, spacing, component primitives
+- [ ] **FOUND-04**: App navigation shell with tab-based routing (Capture, Reflect, Insights, Settings)
+
+### Capture
+
+- [ ] **CAPT-01**: User can create a moment log entry with free-text description
+- [ ] **CAPT-02**: User can select emoji mood with log entry
+- [ ] **CAPT-03**: User can add context tags to log entry (location, activity, people, energy level)
+- [ ] **CAPT-04**: Capture flow completes in under 15 seconds — only text is required, all other fields optional
+- [ ] **CAPT-05**: User sees haptic feedback on successful log submission
+- [ ] **CAPT-06**: User can view scrollable timeline of past entries (FlashList virtualized)
+- [ ] **CAPT-07**: User can search past entries via full-text search (FTS5 indexed)
+- [ ] **CAPT-08**: User can edit own past entries
+- [ ] **CAPT-09**: User can delete own past entries
+
+### Privacy & Security
+
+- [ ] **PRIV-01**: User can enable PIN lock on app launch
+- [ ] **PRIV-02**: User can enable biometric (Face ID / fingerprint) lock on app launch
+- [ ] **PRIV-03**: All journal data stored in encrypted local SQLite database
+- [ ] **PRIV-04**: API keys and secrets stored in expo-secure-store, never in plain storage
+
+### Sync
+
+- [ ] **SYNC-01**: All entries persist locally first (offline-first) — app works without network
+- [ ] **SYNC-02**: Persistent write queue syncs to cloud when connectivity available (survives app restart)
+- [ ] **SYNC-03**: Last-write-wins conflict resolution for concurrent edits
+- [ ] **SYNC-04**: Sync retries with exponential backoff on failure
+- [ ] **SYNC-05**: User can see sync status indicator (synced / pending / error)
+- [ ] **SYNC-06**: Cloud sync is opt-in — user explicitly chooses to enable
+
+### Reflection
+
+- [ ] **REFL-01**: User receives end-of-day reflection prompt via push notification (user-scheduled time, opt-in)
+- [ ] **REFL-02**: Reflection is a wizard-style modal with 3-5 ADHD-specific questions about the day
+- [ ] **REFL-03**: Reflection pulls today's logged entries for context during review
+- [ ] **REFL-04**: Reflection saves offline-first same as capture entries
+- [ ] **REFL-05**: User can skip reflection without penalty or guilt messaging
+- [ ] **REFL-06**: Gentle re-engagement nudge after extended absence — warm, no streak/failure language
+
+### Statistical Insights
+
+- [ ] **STAT-01**: User can view mood trend chart over configurable time range (week / month / all)
+- [ ] **STAT-02**: User can view tag frequency analysis — most common tags, how often each appears
+- [ ] **STAT-03**: User can view tag cluster analysis — which tags appear together
+- [ ] **STAT-04**: User can view context correlations — e.g., emotional state by time of day, energy by activity
+- [ ] **STAT-05**: Insights show graceful "not enough data yet" state when fewer than 7 entries exist
+- [ ] **STAT-06**: All statistical views are computed from local data — fully offline, no LLM dependency
+
+## v1.1 Requirements
+
+Deferred to next milestone. Requires v1.0 data foundation.
+
+### AI Insights
+
+- **AI-01**: Server-side insight worker generates pattern narratives post-sync
+- **AI-02**: LLM uses tentative language ("It looks like...", "You might notice...")
+- **AI-03**: Data-quality gates — minimum 20 entries, 2 weeks before insights generate
+- **AI-04**: Every AI insight cites specific entry dates
+- **AI-05**: InsightCard model pulled to device on sync
+- **AI-06**: Provider-agnostic LLM abstraction (OpenAI / Anthropic swappable)
+
+### Living Document
+
+- **LIVE-01**: Auto-updating "How I Work" summary card
+- **LIVE-02**: Psychoeducation layer tied to detected patterns
+- **LIVE-03**: RAG pipeline for context-aware insight retrieval
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Streak mechanics / streak counters | Clinically harmful for ADHD users — triggers shame spirals |
+| Task management / to-do lists | Wrong product — this is self-insight, not productivity |
+| Medication tracking | Different domain, adds complexity, regulatory concerns |
+| Clinical symptom scoring (DSM checklists) | Not a diagnostic tool — self-discovery framing |
+| Gamification with failure states | Shame trigger — ADHD users abandon silently |
+| Social / community features | Personal tool first — privacy architecture not ready |
+| Therapist/coach sharing | HIPAA implications, defer to v2+ |
+| OAuth / social login | Email/password sufficient, adds complexity |
+| Video/audio entries | Storage/bandwidth costs, text captures the insight |
+| Real-time collaboration | Single-user v1, multi-user later |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FOUND-01 | — | Pending |
+| FOUND-02 | — | Pending |
+| FOUND-03 | — | Pending |
+| FOUND-04 | — | Pending |
+| CAPT-01 | — | Pending |
+| CAPT-02 | — | Pending |
+| CAPT-03 | — | Pending |
+| CAPT-04 | — | Pending |
+| CAPT-05 | — | Pending |
+| CAPT-06 | — | Pending |
+| CAPT-07 | — | Pending |
+| CAPT-08 | — | Pending |
+| CAPT-09 | — | Pending |
+| PRIV-01 | — | Pending |
+| PRIV-02 | — | Pending |
+| PRIV-03 | — | Pending |
+| PRIV-04 | — | Pending |
+| SYNC-01 | — | Pending |
+| SYNC-02 | — | Pending |
+| SYNC-03 | — | Pending |
+| SYNC-04 | — | Pending |
+| SYNC-05 | — | Pending |
+| SYNC-06 | — | Pending |
+| REFL-01 | — | Pending |
+| REFL-02 | — | Pending |
+| REFL-03 | — | Pending |
+| REFL-04 | — | Pending |
+| REFL-05 | — | Pending |
+| REFL-06 | — | Pending |
+| STAT-01 | — | Pending |
+| STAT-02 | — | Pending |
+| STAT-03 | — | Pending |
+| STAT-04 | — | Pending |
+| STAT-05 | — | Pending |
+| STAT-06 | — | Pending |
+
+**Coverage:**
+- v1.0 requirements: 35 total
+- Mapped to phases: 0
+- Unmapped: 35 (awaiting roadmap)
+
+---
+*Requirements defined: 2026-03-28*
+*Last updated: 2026-03-28 after initial definition*
