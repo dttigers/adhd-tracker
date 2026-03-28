@@ -7,9 +7,10 @@ import {
 } from "@expo-google-fonts/nunito";
 import { DMSans_500Medium, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
+import { Slot, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { useOnboarding } from "@/src/hooks/useOnboarding";
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -25,7 +26,7 @@ export const unstable_settings = {
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Nunito_400Regular,
     Nunito_500Medium,
     Nunito_600SemiBold,
@@ -34,24 +35,33 @@ export default function RootLayout() {
     DMSans_700Bold,
   });
 
-  useEffect(() => {
-    if (error) throw error;
-  }, [error]);
+  const { isLoading: onboardingLoading, hasCompleted } = useOnboarding();
+  const router = useRouter();
+  const segments = useSegments();
 
   useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
+    if (fontError) throw fontError;
+  }, [fontError]);
+
+  useEffect(() => {
+    if (!fontsLoaded || onboardingLoading) return;
+
+    SplashScreen.hideAsync();
+
+    const inOnboarding = segments[0] === "onboarding";
+
+    if (!hasCompleted && !inOnboarding) {
+      // First launch — send to onboarding
+      router.replace("/onboarding");
+    } else if (hasCompleted && inOnboarding) {
+      // Already completed onboarding — send to main app
+      router.replace("/(tabs)");
     }
-  }, [loaded]);
+  }, [fontsLoaded, onboardingLoading, hasCompleted, segments, router]);
 
-  if (!loaded) {
+  if (!fontsLoaded || onboardingLoading) {
     return null;
   }
 
-  return (
-    <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="modal" options={{ presentation: "modal" }} />
-    </Stack>
-  );
+  return <Slot />;
 }
