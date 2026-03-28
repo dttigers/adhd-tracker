@@ -1,18 +1,20 @@
-import { View, Text } from "react-native";
+import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { AppText } from "@/src/components/ui/AppText";
+import { Card } from "@/src/components/ui/Card";
 
 export default function CaptureScreen() {
   return (
     <SafeAreaView className="flex-1 bg-surface-base">
       <View className="flex-1 items-center justify-center px-6">
-        <View className="bg-surface-raised rounded-card p-6 w-full max-w-sm">
-          <Text className="font-heading-bold text-xl text-text-primary mb-3">
+        <Card className="w-full max-w-sm p-6">
+          <AppText variant="heading" className="text-xl mb-3">
             What's on your mind right now?
-          </Text>
-          <Text className="font-sans text-base text-text-secondary leading-relaxed">
+          </AppText>
+          <AppText variant="body" className="text-text-secondary">
             This is your space to capture ADHD moments — no pressure, no rules.
-          </Text>
-        </View>
+          </AppText>
+        </Card>
       </View>
     </SafeAreaView>
   );
