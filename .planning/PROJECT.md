@@ -30,6 +30,22 @@ Help the user understand how they operate with ADHD so they can work *with* thei
 - Medication tracking — different domain, adds complexity
 - Therapist/coach sharing — may revisit, but not v1
 - Gamification — this is self-discovery, not habit building
+- AI/LLM pattern synthesis — deferred to v1.1 (needs real usage data first)
+- "Living document" / How I Work summary — deferred to v1.1 (depends on AI layer)
+
+## Current Milestone: v1.0 Core Self-Discovery Loop
+
+**Goal:** Ship a working app that lets you log ADHD moments, reflect daily, and see statistical patterns emerge — without AI. Build the data foundation that makes v1.1's AI insights trustworthy.
+
+**Target features:**
+- Product definition and anti-shame design foundation
+- Quick-capture moment logging (text + mood + context tags)
+- Timeline/history view with search
+- Privacy lock (PIN/biometric)
+- Cloud sync with offline-first architecture
+- Daily end-of-day reflection prompts
+- Statistical trend analysis (mood, energy, tag correlations)
+- Explorable data views (charts, filters, timelines)
 
 ## Context
 
@@ -55,4 +71,4 @@ Help the user understand how they operate with ADHD so they can work *with* thei
 | Personal-first, multi-user later | Reduces v1 scope while keeping door open | — Pending |
 
 ---
-*Last updated: 2026-03-28 after initialization*
+*Last updated: 2026-03-28 after v1.0 milestone initialization*
