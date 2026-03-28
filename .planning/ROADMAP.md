@@ -1,0 +1,144 @@
+# Roadmap: ADHD Tracker
+
+## Overview
+
+v1.0 Core Self-Discovery Loop delivers a working mobile app that lets the user log ADHD moments in the moment, reflect daily, and see statistical patterns emerge — without any AI dependency. Four phases build in strict dependency order: product foundation and design rules first, then local capture and privacy, then sync and daily reflection, then the statistical insight layer that makes patterns visible.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3, 4): Planned v1.0 milestone work
+- Decimal phases (e.g., 2.1): Urgent insertions added during execution
+
+- [ ] **Phase 1: Product Foundation** - Establish anti-shame design rules, ADHD prompt categories, design system, and app navigation shell
+- [ ] **Phase 2: Capture and Privacy** - Build the offline-first moment logging loop, timeline, search, and privacy lock
+- [ ] **Phase 3: Sync and Reflection** - Add cloud sync engine, daily reflection prompts, and gentle re-engagement
+- [ ] **Phase 4: Statistical Insights** - Surface mood trends, tag analysis, and correlation views from local data
+
+## Phase Details
+
+### Phase 1: Product Foundation
+
+**Goal**: The app has an established design identity, ADHD-specific content vocabulary, and navigation shell so that every subsequent phase builds on a coherent, anti-shame foundation.
+
+**Depends on**: Nothing (first phase)
+
+**Requirements**: FOUND-01, FOUND-02, FOUND-03, FOUND-04
+
+**Research flag**: Standard patterns — no deeper research needed; user model is well-defined from pitfalls research
+
+**Key technical components**: NativeWind 4.1 design system, Expo Router tab navigation shell, anti-shame UX rule document
+
+**Success Criteria** (what must be TRUE when this phase completes):
+1. Opening the app shows a working tab navigation shell with four named tabs (Capture, Reflect, Insights, Settings) — no broken routes or placeholder crashes
+2. No streak counters, empty calendar grids, "you missed" copy, or absence-framing language exist anywhere in the app or codebase
+3. The six ADHD-specific prompt categories (executive function, emotional regulation, hyperfocus, RSD, sensory, time blindness) are defined and available for use in subsequent phases
+4. A shared design system (color palette, typography, spacing, component primitives) is applied consistently across all four tab screens
+
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: Design system and anti-shame UX rules
+- [ ] 01-02: App navigation shell and ADHD prompt categories
+
+---
+
+### Phase 2: Capture and Privacy
+
+**Goal**: Users can log an ADHD moment from their phone in under 15 seconds, browse and search their history, and trust that their data is encrypted and access-protected from day one.
+
+**Depends on**: Phase 1
+
+**Requirements**: CAPT-01, CAPT-02, CAPT-03, CAPT-04, CAPT-05, CAPT-06, CAPT-07, CAPT-08, CAPT-09, PRIV-01, PRIV-02, PRIV-03, PRIV-04
+
+**Research flag**: Standard patterns — Expo + Drizzle + expo-sqlite is well-documented with official guides; no deeper research needed
+
+**Key technical components**: expo-sqlite + Drizzle ORM schema with migrations, FTS5 full-text search index, FlashList virtualized list, expo-local-authentication (biometric), expo-secure-store, react-native-reanimated, expo-haptics
+
+**Success Criteria** (what must be TRUE when this phase completes):
+1. User can open the Capture tab and submit a moment log — text only — and feel haptic feedback confirm the save, with the full flow completing in under 15 seconds
+2. User can add an emoji mood and context tags (location, activity, people, energy level) to a log entry — all fields remain optional and skip without friction
+3. User sees all past entries in a scrollable, virtualized timeline and can find any past entry by typing a phrase into search
+4. User can edit or delete any past entry they created
+5. User can enable PIN or biometric lock so the app requires authentication on launch, and all journal data is stored in an encrypted local SQLite database with API secrets in secure storage
+
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: Local data layer — schema, migrations, encrypted SQLite
+- [ ] 02-02: Capture form — text, mood, tags, haptic feedback
+- [ ] 02-03: Timeline, search (FTS5), edit, and delete
+- [ ] 02-04: Privacy lock — PIN, biometric, secure store
+
+---
+
+### Phase 3: Sync and Reflection
+
+**Goal**: Users can trust their data survives device loss via opt-in cloud sync, and they receive a gentle daily reflection prompt that builds the data corpus patterns depend on — with zero guilt, zero streak mechanics.
+
+**Depends on**: Phase 2
+
+**Requirements**: SYNC-01, SYNC-02, SYNC-03, SYNC-04, SYNC-05, SYNC-06, REFL-01, REFL-02, REFL-03, REFL-04, REFL-05, REFL-06
+
+**Research flag**: Needs research — sync conflict resolution patterns and Supabase integration specifics warrant a dedicated research pass before implementation; multiple viable approaches with different trade-offs
+
+**Key technical components**: Persistent write queue (survives app restarts), exponential backoff retry, last-write-wins conflict resolution, Supabase or Postgres cloud backend, expo-notifications (opt-in, user-scheduled), wizard-style reflection modal
+
+**Success Criteria** (what must be TRUE when this phase completes):
+1. User can enable cloud sync in Settings and see a sync status indicator that accurately reflects synced / pending / error state — the app continues to function normally with no network access
+2. If the app is force-quit mid-sync, entries in the write queue are not lost and sync completes automatically on next launch
+3. User can set a daily reflection time in Settings and receive a push notification at that time — notifications are off by default and never appear without explicit user opt-in
+4. User can open the reflection prompt and complete a 3-5 question ADHD-specific wizard that shows today's logged entries as context, then save the reflection offline-first
+5. User can skip a reflection without any penalty, guilt message, or failure language — and if they have not opened the app in several days, the re-engagement nudge uses warm, non-judgmental language with no streak or absence framing
+
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: Sync engine — persistent write queue, retry, conflict resolution
+- [ ] 03-02: Cloud backend — Supabase schema and API integration
+- [ ] 03-03: Daily reflection — wizard modal, ADHD prompts, offline-first save
+- [ ] 03-04: Notifications — opt-in scheduling, re-engagement nudge copy
+
+---
+
+### Phase 4: Statistical Insights
+
+**Goal**: Users with at least a week of entries can explore mood trends, tag patterns, and context correlations through charts and views computed entirely from local data — with a graceful "not enough data yet" state for new users.
+
+**Depends on**: Phase 3
+
+**Requirements**: STAT-01, STAT-02, STAT-03, STAT-04, STAT-05, STAT-06
+
+**Research flag**: Standard patterns — SQL aggregation and React Native charting are well-documented; verify Victory Native New Architecture compatibility before implementation
+
+**Key technical components**: Drizzle live queries for aggregations, date-fns 3, Victory Native or equivalent charting library (New Architecture compatible), configurable time-range selector, "not enough data" graceful state (< 7 entries)
+
+**Success Criteria** (what must be TRUE when this phase completes):
+1. User can view a mood trend chart filtered to the last week, last month, or all time — the chart updates without a network call
+2. User can see which tags appear most often in their logs and which tags cluster together across entries
+3. User can explore correlation views showing how their emotional state and energy vary by time of day and activity context
+4. A user with fewer than 7 entries sees a warm, informative "not enough data yet" state — no broken charts, no empty grids, no shame language
+5. All statistical views are fully functional with no network connectivity — every computation runs against local SQLite data with no LLM dependency
+
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: Statistical aggregations — mood trend, tag frequency, tag clusters
+- [ ] 04-02: Correlation views and Insights UI (charts, time-range filter, empty state)
+
+---
+
+## Progress
+
+**Execution Order:** 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Product Foundation | 0/TBD | Not started | - |
+| 2. Capture and Privacy | 0/TBD | Not started | - |
+| 3. Sync and Reflection | 0/TBD | Not started | - |
+| 4. Statistical Insights | 0/TBD | Not started | - |
+
+---
+*Roadmap created: 2026-03-28*
+*Milestone: v1.0 Core Self-Discovery Loop*
