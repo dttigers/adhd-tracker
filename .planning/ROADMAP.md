@@ -35,11 +35,11 @@ v1.0 Core Self-Discovery Loop delivers a working mobile app that lets the user l
 3. The six ADHD-specific prompt categories (executive function, emotional regulation, hyperfocus, RSD, sensory, time blindness) are defined and available for use in subsequent phases
 4. A shared design system (color palette, typography, spacing, component primitives) is applied consistently across all four tab screens
 
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Design system and anti-shame UX rules
-- [ ] 01-02: App navigation shell and ADHD prompt categories
+- [ ] 01-01-PLAN.md — Scaffold Expo project, configure NativeWind design system, create anti-shame rules and ADHD categories
+- [ ] 01-02-PLAN.md — Build tab navigation shell, UI primitives, warm empty states, and onboarding flow
 
 ---
 
@@ -130,11 +130,11 @@ Plans:
 
 ## Progress
 
-**Execution Order:** 1 → 2 → 3 → 4
+**Execution Order:** 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Product Foundation | 0/TBD | Not started | - |
+| 1. Product Foundation | 0/2 | Planned | - |
 | 2. Capture and Privacy | 0/TBD | Not started | - |
 | 3. Sync and Reflection | 0/TBD | Not started | - |
 | 4. Statistical Insights | 0/TBD | Not started | - |
