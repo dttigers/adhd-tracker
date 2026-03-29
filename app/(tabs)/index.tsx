@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { CaptureCard } from '@/src/components/capture/CaptureCard';
 import { useMoments } from '@/src/hooks/useMoments';
+import { SyncSuggestionCard } from '@/src/components/sync/SyncSuggestionCard';
 
 /**
  * Capture tab — primary user interaction surface.
@@ -19,7 +20,8 @@ import { useMoments } from '@/src/hooks/useMoments';
  * All under 15 seconds for the default (text-only) path.
  */
 export default function CaptureScreen() {
-  const { createMoment } = useMoments();
+  const { moments, createMoment } = useMoments();
+  const momentCount = moments.length;
 
   const handleSave = async (data: {
     text: string;
@@ -57,6 +59,9 @@ export default function CaptureScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          {/* Sync suggestion — appears once after 7 entries if sync not set up */}
+          <SyncSuggestionCard momentCount={momentCount} />
+
           <View className="flex-1 justify-center">
             <CaptureCard onSave={handleSave} />
           </View>
