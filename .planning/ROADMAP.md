@@ -12,7 +12,7 @@ v1.0 Core Self-Discovery Loop delivers a working mobile app that lets the user l
 
 - [x] **Phase 1: Product Foundation** - Establish anti-shame design rules, ADHD prompt categories, design system, and app navigation shell
 - [x] **Phase 2: Capture and Privacy** - Build the offline-first moment logging loop, timeline, search, and privacy lock
-- [ ] **Phase 3: Sync and Reflection** - Add cloud sync engine, daily reflection prompts, and gentle re-engagement
+- [x] **Phase 3: Sync and Reflection** - Add cloud sync engine, daily reflection prompts, and gentle re-engagement
 - [ ] **Phase 4: Statistical Insights** - Surface mood trends, tag analysis, and correlation views from local data
 
 ## Phase Details
@@ -94,11 +94,11 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Foundation: install deps, UUID migration, sync_queue + reflections tables, Supabase client
-- [ ] 03-02-PLAN.md — Sync engine: outbox enqueue/dequeue, SyncManager with backoff, NetInfo, useSync context
-- [ ] 03-03-PLAN.md — Reflection wizard: 3-question modal, today's entries drawer, offline-first save
-- [ ] 03-04-PLAN.md — Auth + Sync UI: Email OTP, Settings sync section, suggestion card, tab badge
-- [ ] 03-05-PLAN.md — Notifications + nudge: daily reminder service, Settings time picker, welcome-back card
+- [x] 03-01-PLAN.md — Foundation: install deps, UUID migration, sync_queue + reflections tables, Supabase client
+- [x] 03-02-PLAN.md — Sync engine: outbox enqueue/dequeue, SyncManager with backoff, NetInfo, useSync context
+- [x] 03-03-PLAN.md — Reflection wizard: 3-question modal, today's entries drawer, offline-first save
+- [x] 03-04-PLAN.md — Auth + Sync UI: Email OTP, Settings sync section, suggestion card, tab badge
+- [x] 03-05-PLAN.md — Notifications + nudge: daily reminder service, Settings time picker, welcome-back card
 
 ---
 
@@ -137,7 +137,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Product Foundation | 2/2 | Complete | 2026-03-28 |
 | 2. Capture and Privacy | 4/4 | Complete | 2026-03-29 |
-| 3. Sync and Reflection | 0/TBD | Not started | - |
+| 3. Sync and Reflection | 5/5 | Complete | 2026-03-29 |
 | 4. Statistical Insights | 0/TBD | Not started | - |
 
 ---

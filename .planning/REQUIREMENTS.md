@@ -35,21 +35,21 @@ Requirements for v1.0 Core Self-Discovery Loop. Each maps to roadmap phases.
 
 ### Sync
 
-- [ ] **SYNC-01**: All entries persist locally first (offline-first) — app works without network
-- [ ] **SYNC-02**: Persistent write queue syncs to cloud when connectivity available (survives app restart)
-- [ ] **SYNC-03**: Last-write-wins conflict resolution for concurrent edits
-- [ ] **SYNC-04**: Sync retries with exponential backoff on failure
-- [ ] **SYNC-05**: User can see sync status indicator (synced / pending / error)
-- [ ] **SYNC-06**: Cloud sync is opt-in — user explicitly chooses to enable
+- [x] **SYNC-01**: All entries persist locally first (offline-first) — app works without network
+- [x] **SYNC-02**: Persistent write queue syncs to cloud when connectivity available (survives app restart)
+- [x] **SYNC-03**: Last-write-wins conflict resolution for concurrent edits
+- [x] **SYNC-04**: Sync retries with exponential backoff on failure
+- [x] **SYNC-05**: User can see sync status indicator (synced / pending / error)
+- [x] **SYNC-06**: Cloud sync is opt-in — user explicitly chooses to enable
 
 ### Reflection
 
-- [ ] **REFL-01**: User receives end-of-day reflection prompt via push notification (user-scheduled time, opt-in)
-- [ ] **REFL-02**: Reflection is a wizard-style modal with 3-5 ADHD-specific questions about the day
-- [ ] **REFL-03**: Reflection pulls today's logged entries for context during review
-- [ ] **REFL-04**: Reflection saves offline-first same as capture entries
-- [ ] **REFL-05**: User can skip reflection without penalty or guilt messaging
-- [ ] **REFL-06**: Gentle re-engagement nudge after extended absence — warm, no streak/failure language
+- [x] **REFL-01**: User receives end-of-day reflection prompt via push notification (user-scheduled time, opt-in)
+- [x] **REFL-02**: Reflection is a wizard-style modal with 3-5 ADHD-specific questions about the day
+- [x] **REFL-03**: Reflection pulls today's logged entries for context during review
+- [x] **REFL-04**: Reflection saves offline-first same as capture entries
+- [x] **REFL-05**: User can skip reflection without penalty or guilt messaging
+- [x] **REFL-06**: Gentle re-engagement nudge after extended absence — warm, no streak/failure language
 
 ### Statistical Insights
 
@@ -98,10 +98,10 @@ Deferred to next milestone. Requires v1.0 data foundation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
+| FOUND-03 | Phase 1 | Complete |
+| FOUND-04 | Phase 1 | Complete |
 | CAPT-01 | Phase 2 | Complete |
 | CAPT-02 | Phase 2 | Complete |
 | CAPT-03 | Phase 2 | Complete |
@@ -115,18 +115,18 @@ Deferred to next milestone. Requires v1.0 data foundation.
 | PRIV-02 | Phase 2 | Complete |
 | PRIV-03 | Phase 2 | Complete |
 | PRIV-04 | Phase 2 | Complete |
-| SYNC-01 | Phase 3 | Pending |
-| SYNC-02 | Phase 3 | Pending |
-| SYNC-03 | Phase 3 | Pending |
-| SYNC-04 | Phase 3 | Pending |
-| SYNC-05 | Phase 3 | Pending |
-| SYNC-06 | Phase 3 | Pending |
-| REFL-01 | Phase 3 | Pending |
-| REFL-02 | Phase 3 | Pending |
-| REFL-03 | Phase 3 | Pending |
-| REFL-04 | Phase 3 | Pending |
-| REFL-05 | Phase 3 | Pending |
-| REFL-06 | Phase 3 | Pending |
+| SYNC-01 | Phase 3 | Complete |
+| SYNC-02 | Phase 3 | Complete |
+| SYNC-03 | Phase 3 | Complete |
+| SYNC-04 | Phase 3 | Complete |
+| SYNC-05 | Phase 3 | Complete |
+| SYNC-06 | Phase 3 | Complete |
+| REFL-01 | Phase 3 | Complete |
+| REFL-02 | Phase 3 | Complete |
+| REFL-03 | Phase 3 | Complete |
+| REFL-04 | Phase 3 | Complete |
+| REFL-05 | Phase 3 | Complete |
+| REFL-06 | Phase 3 | Complete |
 | STAT-01 | Phase 4 | Pending |
 | STAT-02 | Phase 4 | Pending |
 | STAT-03 | Phase 4 | Pending |
@@ -141,4 +141,4 @@ Deferred to next milestone. Requires v1.0 data foundation.
 
 ---
 *Requirements defined: 2026-03-28*
-*Last updated: 2026-03-28 after roadmap creation*
+*Last updated: 2026-03-29 after Phase 3 completion*
