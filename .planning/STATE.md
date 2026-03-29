@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Help the user understand how they operate with ADHD so they can work with their brain, not against it.
-**Current focus:** Phase 1 complete — ready for Phase 2
+**Current focus:** Phase 2 in progress — data layer complete, capture form next
 
 ## Current Position
 
-Phase: 1 of 4 (Product Foundation) — COMPLETE
-Plan: 2 of 2 in Phase 1
-Status: Phase 1 verified, ready to plan Phase 2
-Last activity: 2026-03-28 — Phase 1 executed and verified (4/4 must-haves pass)
+Phase: 2 of 4 (Capture and Privacy) — In progress
+Plan: 1 of 4 in Phase 2 complete
+Status: In progress
+Last activity: 2026-03-29 — Completed 02-01-PLAN.md (local data layer)
 
-Progress: [██░░░░░░░░] 25%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 10 min
-- Total execution time: ~20 min
+- Total plans completed: 3
+- Average duration: 8 min
+- Total execution time: ~25 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 2 | ~20min | ~10min |
+| 2 | 1 | ~5min | ~5min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (8min), 01-02 (12min)
-- Trend: Stable
+- Last 5 plans: 01-01 (8min), 01-02 (12min), 02-01 (5min)
+- Trend: Improving
 
 *Updated after each plan completion*
 
@@ -48,6 +49,10 @@ Recent decisions affecting current work:
 - Phase 1: NativeWind v4.2.3 confirmed working with SDK 54
 - Phase 1: Typography: Nunito (body/UI) + DM Sans (headings)
 - Phase 1: Earth-tone dark palette: surface (#1A1612/#2A2219/#362D20), accent (#C8956C/#A07850/#E8C9A0), text (#F5EDD8/#B8A898/#7A6A5A)
+- Phase 2 Plan 01: DbInstance type is ExpoSQLiteDatabase<schema> & { $client: SQLiteDatabase } — exported from src/db/client.ts for use by query functions
+- Phase 2 Plan 01: Migration journal format constructed manually; no drizzle-kit generate needed for hand-written SQL
+- Phase 2 Plan 01: FTS5 search uses db.$client.getAllAsync for raw SQL — Drizzle does not model virtual tables
+- Phase 2 Plan 01: SQLCipher + FTS5 require dev build (expo run:ios) — silently ignored in Expo Go
 - Roadmap: Phase 3 (Sync) flagged for research pass before implementation — conflict resolution approach undecided
 - Roadmap: Statistical layer (Phase 4) deferred until after sync and reflection are live; needs real data corpus
 
@@ -57,14 +62,15 @@ None.
 
 ### Blockers/Concerns
 
+- Phase 2 Plans 02-04: SQLCipher encryption and FTS5 only work in dev build, not Expo Go — testing requires expo run:ios
 - Phase 3: Sync implementation approach undecided — Supabase Realtime vs. custom write queue vs. WatermelonDB sync; research pass required before planning
 - Phase 4: Victory Native chart library needs New Architecture compatibility verification before implementation
 
 ## Session Continuity
 
-Last session: 2026-03-28
-Stopped at: Phase 1 complete; ready to plan Phase 2 (Capture and Privacy)
+Last session: 2026-03-29
+Stopped at: Completed 02-01-PLAN.md (local data layer); ready for 02-02 (capture form)
 Resume file: None
 
 ---
-*Last updated: 2026-03-28*
+*Last updated: 2026-03-29*
