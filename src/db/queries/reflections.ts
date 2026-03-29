@@ -2,6 +2,7 @@ import { eq, desc } from 'drizzle-orm';
 import { reflections, InsertReflection, SelectReflection } from '../schema';
 import { SelectMoment } from '../schema';
 import { DbInstance } from '../client';
+import { enqueueSync } from '../../services/sync/outbox';
 
 // ─── UUID generation ──────────────────────────────────────────────────────────
 
@@ -25,7 +26,8 @@ export async function createReflection(
     q1Open?: string;
     q2Scale?: number;
     q3Choice?: string;
-  }
+  },
+  syncEnabled = false
 ): Promise<SelectReflection> {
   const now = Date.now();
   const id = generateUUID();
@@ -41,8 +43,20 @@ export async function createReflection(
   };
 
   const result = await db.insert(reflections).values(values).returning();
-  console.log('[reflections] Created reflection:', result[0]?.id);
-  return result[0];
+  const created = result[0];
+  console.log('[reflections] Created reflection:', created?.id);
+
+  // Enqueue for sync if user has opted into cloud sync
+  if (syncEnabled && created) {
+    await enqueueSync(db, {
+      entity: 'reflection',
+      entityId: created.id,
+      op: 'upsert',
+      payload: JSON.stringify(created),
+    });
+  }
+
+  return created;
 }
 
 // ─── Read ─────────────────────────────────────────────────────────────────────

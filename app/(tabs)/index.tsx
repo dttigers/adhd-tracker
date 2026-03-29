@@ -9,6 +9,7 @@ import * as Haptics from 'expo-haptics';
 import { CaptureCard } from '@/src/components/capture/CaptureCard';
 import { useMoments } from '@/src/hooks/useMoments';
 import { SyncSuggestionCard } from '@/src/components/sync/SyncSuggestionCard';
+import { WelcomeBackCard } from '@/src/components/nudge/WelcomeBackCard';
 
 /**
  * Capture tab — primary user interaction surface.
@@ -59,6 +60,9 @@ export default function CaptureScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+          {/* Welcome back card — shown after 5+ day absence, warm and guilt-free */}
+          <WelcomeBackCard />
+
           {/* Sync suggestion — appears once after 7 entries if sync not set up */}
           <SyncSuggestionCard momentCount={momentCount} />
 

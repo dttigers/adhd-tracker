@@ -12,6 +12,7 @@ import {
   ChoiceQuestion,
 } from '../data/reflection-prompts';
 import { SelectMoment, SelectReflection } from '../db/schema';
+import { useSync } from './useSync';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -68,6 +69,7 @@ function dateSeed(dateStr: string): number {
 export function useReflection(db: DbInstance): UseReflectionResult {
   const today = getTodayDateString();
   const seed = dateSeed(today);
+  const { syncEnabled } = useSync();
 
   // Date-seeded prompt selection — same prompts all day
   const openPrompt = OPEN_PROMPTS[seed % OPEN_PROMPTS.length];
@@ -154,12 +156,16 @@ export function useReflection(db: DbInstance): UseReflectionResult {
   const save = useCallback(async () => {
     try {
       setSaving(true);
-      const created = await createReflection(db, {
-        date: today,
-        q1Open: answers.q1Open.trim() || undefined,
-        q2Scale: answers.q2Scale ?? undefined,
-        q3Choice: answers.q3Choice ?? undefined,
-      });
+      const created = await createReflection(
+        db,
+        {
+          date: today,
+          q1Open: answers.q1Open.trim() || undefined,
+          q2Scale: answers.q2Scale ?? undefined,
+          q3Choice: answers.q3Choice ?? undefined,
+        },
+        syncEnabled
+      );
       console.log('[useReflection] Saved reflection:', created?.id);
       setAlreadyReflected(true);
       setExistingReflection(created);
