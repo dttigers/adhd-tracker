@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import {
   View,
   TextInput,
@@ -12,8 +12,7 @@ import { AddDetailsSection } from './AddDetailsSection';
 import { colors } from '@/src/constants/colors';
 
 interface CaptureCardProps {
-  onSave: (data: { text: string; mood: string | null; tags: string[] }) => void;
-  saving: boolean;
+  onSave: (data: { text: string; mood: string | null; tags: string[] }) => Promise<boolean>;
 }
 
 type SaveState = 'idle' | 'saving' | 'success';
@@ -27,29 +26,12 @@ const RESET_DELAY_MS = 800;
  *
  * Anti-shame compliance: no pressure copy, no streak language, no judgmental text.
  */
-export function CaptureCard({ onSave, saving }: CaptureCardProps) {
+export function CaptureCard({ onSave }: CaptureCardProps) {
   const [text, setText] = useState('');
   const [mood, setMood] = useState<string | null>(null);
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
   const [detailsExpanded, setDetailsExpanded] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('idle');
-
-  // Track prev saving value to detect transition from saving -> done
-  const prevSavingRef = useRef(saving);
-
-  useEffect(() => {
-    const wasSaving = prevSavingRef.current;
-    prevSavingRef.current = saving;
-
-    if (wasSaving && !saving && saveState === 'saving') {
-      // Save completed — show success state then reset
-      setSaveState('success');
-      const timer = setTimeout(() => {
-        resetForm();
-      }, RESET_DELAY_MS);
-      return () => clearTimeout(timer);
-    }
-  }, [saving, saveState]);
 
   const resetForm = () => {
     setText('');
@@ -59,15 +41,21 @@ export function CaptureCard({ onSave, saving }: CaptureCardProps) {
     setSaveState('idle');
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || saveState !== 'idle') return;
     setSaveState('saving');
-    onSave({ text: trimmed, mood, tags: selectedTagIds });
+    const success = await onSave({ text: trimmed, mood, tags: selectedTagIds });
+    if (success) {
+      setSaveState('success');
+      setTimeout(() => { resetForm(); }, RESET_DELAY_MS);
+    } else {
+      setSaveState('idle');
+    }
   };
 
   const isEmpty = text.trim().length === 0;
-  const isDisabled = isEmpty || saving;
+  const isDisabled = isEmpty || saveState !== 'idle';
 
   const buttonLabel =
     saveState === 'success'
@@ -105,7 +93,7 @@ export function CaptureCard({ onSave, saving }: CaptureCardProps) {
           textAlignVertical: 'top',
           marginBottom: 12,
         }}
-        editable={!saving}
+        editable={saveState === 'idle'}
         accessibilityLabel="Moment text"
         accessibilityHint="Describe what you noticed or how you're feeling"
       />

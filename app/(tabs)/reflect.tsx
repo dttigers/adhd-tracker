@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
+import { useFocusEffect } from 'expo-router';
 import {
   View,
   Alert,
@@ -29,6 +30,15 @@ export default function ReflectScreen() {
   const [query, setQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Refresh moments whenever the Reflect tab gains focus (e.g. after creating on Capture tab)
+  useFocusEffect(
+    useCallback(() => {
+      if (!isSearching) {
+        refresh();
+      }
+    }, [refresh, isSearching])
+  );
 
   // Edit state
   const [editingMoment, setEditingMoment] = useState<SelectMoment | null>(null);

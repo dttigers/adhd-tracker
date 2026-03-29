@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ScrollView,
   KeyboardAvoidingView,
@@ -21,16 +20,13 @@ import { useMoments } from '@/src/hooks/useMoments';
  */
 export default function CaptureScreen() {
   const { createMoment } = useMoments();
-  const [saving, setSaving] = useState(false);
 
   const handleSave = async (data: {
     text: string;
     mood: string | null;
     tags: string[];
-  }) => {
-    setSaving(true);
+  }): Promise<boolean> => {
     try {
-      // Serialize tags array to JSON string for storage
       const tagsJson = data.tags.length > 0 ? JSON.stringify(data.tags) : undefined;
       const result = await createMoment({
         text: data.text,
@@ -39,14 +35,13 @@ export default function CaptureScreen() {
       });
 
       if (result) {
-        // Haptic success pulse confirms the save
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        return true;
       }
+      return false;
     } catch (err) {
-      // Non-fatal: surface silently for now; toast layer added in a future plan
       console.warn('[CaptureScreen] Failed to save moment:', err);
-    } finally {
-      setSaving(false);
+      return false;
     }
   };
 
@@ -63,7 +58,7 @@ export default function CaptureScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View className="flex-1 justify-center">
-            <CaptureCard onSave={handleSave} saving={saving} />
+            <CaptureCard onSave={handleSave} />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

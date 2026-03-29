@@ -132,29 +132,32 @@ export function usePrivacyLock(): PrivacyLockState {
   }, []);
 
   const enableLock = useCallback(async (): Promise<{ success: boolean; error?: string }> => {
-    const { hasHardware, isEnrolled } = await checkHardware();
-    if (!hasHardware) {
-      return {
-        success: false,
-        error: "This device does not support biometric authentication.",
-      };
-    }
-    if (!isEnrolled) {
-      return {
-        success: false,
-        error:
-          "No biometric credentials enrolled. Please set up Face ID or fingerprint in your device settings first.",
-      };
-    }
+    // Try to authenticate — this checks biometrics first, then falls back to device passcode.
+    // If the user can authenticate by any method, lock is available.
     try {
+      const result = await LocalAuthentication.authenticateAsync({
+        promptMessage: "Verify to enable App Lock",
+        fallbackLabel: "Use passcode",
+        cancelLabel: "Cancel",
+        disableDeviceFallback: false,
+      });
+      if (!result.success) {
+        return {
+          success: false,
+          error: "Authentication cancelled. App Lock was not enabled.",
+        };
+      }
       await SecureStore.setItemAsync(STORE_KEY_LOCK_ENABLED, "true");
       setLockEnabled(true);
       lockEnabledRef.current = true;
       return { success: true };
     } catch {
-      return { success: false, error: "Failed to save lock setting." };
+      return {
+        success: false,
+        error: "Authentication is not available on this device. Set up a passcode or biometrics in your device settings.",
+      };
     }
-  }, [checkHardware]);
+  }, []);
 
   const disableLock = useCallback(async () => {
     try {
