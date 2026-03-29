@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 2 of 4 (Capture and Privacy) — In progress
-Plan: 4 of 4 in Phase 2 complete (02-04 privacy lock)
-Status: In progress (02-02 capture form and 02-03 timeline in parallel)
-Last activity: 2026-03-29 — Completed 02-04-PLAN.md (privacy lock)
+Plan: 02-03 timeline at checkpoint (human verify) — 2 of 3 tasks complete
+Status: Paused at checkpoint:human-verify — awaiting dev build verification
+Last activity: 2026-03-29 — Completed tasks 1-2 of 02-03-PLAN.md; checkpoint pending
 
 Progress: [█████░░░░░] 50%
 
@@ -59,6 +59,10 @@ Recent decisions affecting current work:
 - Phase 2 Plan 02: Tags stored as JSON string in SQLite; caller serializes string[] with JSON.stringify at capture time
 - Phase 2 Plan 02: No @expo/vector-icons installed — chevron rendered via unicode character rather than adding dependency
 - Phase 2 Plan 02: AddDetailsSection pre-measures content height off-screen before first expand to avoid zero-height snap
+- Phase 2 Plan 03: FlashList 2.0.2 has no estimatedItemSize prop — removed without replacement; list renders correctly
+- Phase 2 Plan 03: ActionSheetProvider scoped to Reflect screen rather than root layout
+- Phase 2 Plan 03: Inline edit form on Reflect tab rather than modal — keeps user in context
+- Phase 2 Plan 03: DaySectionHeader uses local date arithmetic (no date-fns) — keeps bundle lean
 - Roadmap: Phase 3 (Sync) flagged for research pass before implementation — conflict resolution approach undecided
 - Roadmap: Statistical layer (Phase 4) deferred until after sync and reflection are live; needs real data corpus
 
@@ -75,7 +79,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 02-02-PLAN.md (capture form) and 02-04-PLAN.md (privacy lock); 02-03 remaining
+Stopped at: 02-03-PLAN.md tasks 1-2 complete; paused at checkpoint:human-verify (Task 3)
 Resume file: None
 
 ---
