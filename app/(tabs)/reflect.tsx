@@ -7,19 +7,23 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { AppText } from '@/src/components/ui/AppText';
 import { Button } from '@/src/components/ui/Button';
+import { Card } from '@/src/components/ui/Card';
 import { Timeline } from '@/src/components/timeline/Timeline';
 import { SearchBar } from '@/src/components/timeline/SearchBar';
 import { MoodPicker } from '@/src/components/capture/MoodPicker';
 import { TagChips } from '@/src/components/capture/TagChips';
+import { ReflectionModal } from '@/src/components/reflection/ReflectionModal';
 import { useMoments } from '@/src/hooks/useMoments';
 import { SelectMoment } from '@/src/db/schema';
 import { colors } from '@/src/constants/colors';
+import { getDb } from '@/src/db/client';
 
 const DEBOUNCE_MS = 300;
 
@@ -38,6 +42,19 @@ export default function ReflectScreen() {
         refresh();
       }
     }, [refresh, isSearching])
+  );
+
+  // Reflection modal state
+  const [showReflection, setShowReflection] = useState(false);
+  const [db, setDb] = useState<import('@/src/db/client').DbInstance | null>(null);
+
+  // Load db instance once for reflection modal
+  useFocusEffect(
+    useCallback(() => {
+      getDb().then(setDb).catch((err) => {
+        console.warn('[ReflectScreen] Failed to load db:', err);
+      });
+    }, [])
   );
 
   // Edit state
@@ -166,6 +183,15 @@ export default function ReflectScreen() {
   return (
     <ActionSheetProvider>
       <SafeAreaView className="flex-1 bg-surface-base">
+        {/* Reflection modal */}
+        {db && (
+          <ReflectionModal
+            visible={showReflection}
+            onClose={() => setShowReflection(false)}
+            db={db}
+          />
+        )}
+
         {/* Edit modal — inline overlay */}
         {editingMoment ? (
           <KeyboardAvoidingView
@@ -235,6 +261,39 @@ export default function ReflectScreen() {
           </KeyboardAvoidingView>
         ) : (
           <>
+            {/* Daily reflection entry point */}
+            <Pressable
+              onPress={() => setShowReflection(true)}
+              accessibilityRole="button"
+              accessibilityLabel="Open daily reflection"
+              style={({ pressed }) => ({
+                opacity: pressed ? 0.8 : 1,
+                marginHorizontal: 16,
+                marginTop: 12,
+                marginBottom: 4,
+                backgroundColor: colors.surface.raised,
+                borderRadius: 16,
+                padding: 16,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 12,
+              })}
+            >
+              <View style={{ flex: 1 }}>
+                <AppText
+                  variant="label"
+                  className="text-accent-primary"
+                  style={{ marginBottom: 2 }}
+                >
+                  How was your day?
+                </AppText>
+                <AppText variant="caption" className="text-text-muted">
+                  A few quick questions — takes 2 minutes
+                </AppText>
+              </View>
+              <AppText style={{ fontSize: 20 }}>{'›'}</AppText>
+            </Pressable>
+
             {/* Search bar pinned at top */}
             <SearchBar
               query={query}
