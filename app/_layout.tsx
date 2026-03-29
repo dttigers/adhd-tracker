@@ -10,8 +10,11 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { View } from "react-native";
 import { useOnboarding } from "@/src/hooks/useOnboarding";
 import { OnboardingFlow } from "@/src/components/onboarding/OnboardingFlow";
+import { usePrivacyLock } from "@/src/hooks/usePrivacyLock";
+import { LockOverlay } from "@/src/components/privacy/LockOverlay";
 
 export { ErrorBoundary } from "expo-router";
 
@@ -28,6 +31,7 @@ export default function RootLayout() {
   });
 
   const { isLoading, hasCompleted, completeOnboarding } = useOnboarding();
+  const { isLocked, authenticate } = usePrivacyLock();
 
   useEffect(() => {
     if (fontError) throw fontError;
@@ -48,9 +52,22 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="+not-found" />
-    </Stack>
+    // Relative-positioned wrapper so the absolute LockOverlay can cover everything
+    <View style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="+not-found" />
+      </Stack>
+
+      {/* Lock overlay renders above the entire navigation stack including the tab bar */}
+      {isLocked && (
+        <LockOverlay
+          authenticate={authenticate}
+          // authenticate() already sets isLocked = false on success; this
+          // callback is a no-op hook for any additional unlock side-effects.
+          onUnlock={() => {}}
+        />
+      )}
+    </View>
   );
 }
