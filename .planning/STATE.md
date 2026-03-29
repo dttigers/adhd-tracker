@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Help the user understand how they operate with ADHD so they can work with their brain, not against it.
-**Current focus:** Phase 2 in progress — data layer complete, capture form next
+**Current focus:** Phase 2 in progress — data layer + privacy lock complete; capture form (02-02) and timeline (02-03) executing
 
 ## Current Position
 
 Phase: 2 of 4 (Capture and Privacy) — In progress
-Plan: 1 of 4 in Phase 2 complete
-Status: In progress
-Last activity: 2026-03-29 — Completed 02-01-PLAN.md (local data layer)
+Plan: 4 of 4 in Phase 2 complete (02-04 privacy lock)
+Status: In progress (02-02 capture form and 02-03 timeline in parallel)
+Last activity: 2026-03-29 — Completed 02-04-PLAN.md (privacy lock)
 
-Progress: [███░░░░░░░] 30%
+Progress: [█████░░░░░] 50%
 
 ## Performance Metrics
 
@@ -53,6 +53,9 @@ Recent decisions affecting current work:
 - Phase 2 Plan 01: Migration journal format constructed manually; no drizzle-kit generate needed for hand-written SQL
 - Phase 2 Plan 01: FTS5 search uses db.$client.getAllAsync for raw SQL — Drizzle does not model virtual tables
 - Phase 2 Plan 01: SQLCipher + FTS5 require dev build (expo run:ios) — silently ignored in Expo Go
+- Phase 2 Plan 04: LockOverlay rendered in _layout.tsx using View wrapper + StyleSheet.absoluteFillObject + zIndex 9999 — covers tab bar and all navigators
+- Phase 2 Plan 04: Disabling lock requires authenticate() before disableLock() — prevents bypass without biometric/PIN
+- Phase 2 Plan 04: AppState callback uses lockEnabledRef/timeoutSecondsRef to avoid stale closures
 - Roadmap: Phase 3 (Sync) flagged for research pass before implementation — conflict resolution approach undecided
 - Roadmap: Statistical layer (Phase 4) deferred until after sync and reflection are live; needs real data corpus
 
@@ -62,14 +65,14 @@ None.
 
 ### Blockers/Concerns
 
-- Phase 2 Plans 02-04: SQLCipher encryption and FTS5 only work in dev build, not Expo Go — testing requires expo run:ios
+- Phase 2: SQLCipher, FTS5, and biometric lock only work in dev build, not Expo Go — testing requires expo run:ios
 - Phase 3: Sync implementation approach undecided — Supabase Realtime vs. custom write queue vs. WatermelonDB sync; research pass required before planning
 - Phase 4: Victory Native chart library needs New Architecture compatibility verification before implementation
 
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 02-01-PLAN.md (local data layer); ready for 02-02 (capture form)
+Stopped at: Completed 02-04-PLAN.md (privacy lock); 02-02 and 02-03 executing in parallel
 Resume file: None
 
 ---
