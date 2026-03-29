@@ -11,7 +11,7 @@ v1.0 Core Self-Discovery Loop delivers a working mobile app that lets the user l
 - Decimal phases (e.g., 2.1): Urgent insertions added during execution
 
 - [x] **Phase 1: Product Foundation** - Establish anti-shame design rules, ADHD prompt categories, design system, and app navigation shell
-- [ ] **Phase 2: Capture and Privacy** - Build the offline-first moment logging loop, timeline, search, and privacy lock
+- [x] **Phase 2: Capture and Privacy** - Build the offline-first moment logging loop, timeline, search, and privacy lock
 - [ ] **Phase 3: Sync and Reflection** - Add cloud sync engine, daily reflection prompts, and gentle re-engagement
 - [ ] **Phase 4: Statistical Insights** - Surface mood trends, tag analysis, and correlation views from local data
 
@@ -65,10 +65,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Local data layer: encrypted SQLite with SQLCipher, Drizzle ORM schema, FTS5 search index, CRUD queries, tag constants
-- [ ] 02-02-PLAN.md — Capture form: card-style text input, expandable mood picker and tag chips, haptic save confirmation
-- [ ] 02-03-PLAN.md — Timeline on Reflect tab: FlashList with day grouping, FTS5 search, expand/edit/delete entries
-- [ ] 02-04-PLAN.md — Privacy lock: biometric and PIN authentication, lock overlay, Settings toggle, background timeout
+- [x] 02-01-PLAN.md — Local data layer: encrypted SQLite with SQLCipher, Drizzle ORM schema, FTS5 search index, CRUD queries, tag constants
+- [x] 02-02-PLAN.md — Capture form: card-style text input, expandable mood picker and tag chips, haptic save confirmation
+- [x] 02-03-PLAN.md — Timeline on Reflect tab: FlashList with day grouping, FTS5 search, expand/edit/delete entries
+- [x] 02-04-PLAN.md — Privacy lock: biometric and PIN authentication, lock overlay, Settings toggle, background timeout
 
 ---
 
@@ -135,7 +135,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Product Foundation | 2/2 | Complete | 2026-03-28 |
-| 2. Capture and Privacy | 0/4 | Planning complete | - |
+| 2. Capture and Privacy | 4/4 | Complete | 2026-03-29 |
 | 3. Sync and Reflection | 0/TBD | Not started | - |
 | 4. Statistical Insights | 0/TBD | Not started | - |
 

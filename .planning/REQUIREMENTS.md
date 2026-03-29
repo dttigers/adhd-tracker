@@ -16,22 +16,22 @@ Requirements for v1.0 Core Self-Discovery Loop. Each maps to roadmap phases.
 
 ### Capture
 
-- [ ] **CAPT-01**: User can create a moment log entry with free-text description
-- [ ] **CAPT-02**: User can select emoji mood with log entry
-- [ ] **CAPT-03**: User can add context tags to log entry (location, activity, people, energy level)
-- [ ] **CAPT-04**: Capture flow completes in under 15 seconds — only text is required, all other fields optional
-- [ ] **CAPT-05**: User sees haptic feedback on successful log submission
-- [ ] **CAPT-06**: User can view scrollable timeline of past entries (FlashList virtualized)
-- [ ] **CAPT-07**: User can search past entries via full-text search (FTS5 indexed)
-- [ ] **CAPT-08**: User can edit own past entries
-- [ ] **CAPT-09**: User can delete own past entries
+- [x] **CAPT-01**: User can create a moment log entry with free-text description
+- [x] **CAPT-02**: User can select emoji mood with log entry
+- [x] **CAPT-03**: User can add context tags to log entry (location, activity, people, energy level)
+- [x] **CAPT-04**: Capture flow completes in under 15 seconds — only text is required, all other fields optional
+- [x] **CAPT-05**: User sees haptic feedback on successful log submission
+- [x] **CAPT-06**: User can view scrollable timeline of past entries (FlashList virtualized)
+- [x] **CAPT-07**: User can search past entries via full-text search (FTS5 indexed)
+- [x] **CAPT-08**: User can edit own past entries
+- [x] **CAPT-09**: User can delete own past entries
 
 ### Privacy & Security
 
-- [ ] **PRIV-01**: User can enable PIN lock on app launch
-- [ ] **PRIV-02**: User can enable biometric (Face ID / fingerprint) lock on app launch
-- [ ] **PRIV-03**: All journal data stored in encrypted local SQLite database
-- [ ] **PRIV-04**: API keys and secrets stored in expo-secure-store, never in plain storage
+- [x] **PRIV-01**: User can enable PIN lock on app launch
+- [x] **PRIV-02**: User can enable biometric (Face ID / fingerprint) lock on app launch
+- [x] **PRIV-03**: All journal data stored in encrypted local SQLite database
+- [x] **PRIV-04**: API keys and secrets stored in expo-secure-store, never in plain storage
 
 ### Sync
 
@@ -102,19 +102,19 @@ Deferred to next milestone. Requires v1.0 data foundation.
 | FOUND-02 | Phase 1 | Pending |
 | FOUND-03 | Phase 1 | Pending |
 | FOUND-04 | Phase 1 | Pending |
-| CAPT-01 | Phase 2 | Pending |
-| CAPT-02 | Phase 2 | Pending |
-| CAPT-03 | Phase 2 | Pending |
-| CAPT-04 | Phase 2 | Pending |
-| CAPT-05 | Phase 2 | Pending |
-| CAPT-06 | Phase 2 | Pending |
-| CAPT-07 | Phase 2 | Pending |
-| CAPT-08 | Phase 2 | Pending |
-| CAPT-09 | Phase 2 | Pending |
-| PRIV-01 | Phase 2 | Pending |
-| PRIV-02 | Phase 2 | Pending |
-| PRIV-03 | Phase 2 | Pending |
-| PRIV-04 | Phase 2 | Pending |
+| CAPT-01 | Phase 2 | Complete |
+| CAPT-02 | Phase 2 | Complete |
+| CAPT-03 | Phase 2 | Complete |
+| CAPT-04 | Phase 2 | Complete |
+| CAPT-05 | Phase 2 | Complete |
+| CAPT-06 | Phase 2 | Complete |
+| CAPT-07 | Phase 2 | Complete |
+| CAPT-08 | Phase 2 | Complete |
+| CAPT-09 | Phase 2 | Complete |
+| PRIV-01 | Phase 2 | Complete |
+| PRIV-02 | Phase 2 | Complete |
+| PRIV-03 | Phase 2 | Complete |
+| PRIV-04 | Phase 2 | Complete |
 | SYNC-01 | Phase 3 | Pending |
 | SYNC-02 | Phase 3 | Pending |
 | SYNC-03 | Phase 3 | Pending |
