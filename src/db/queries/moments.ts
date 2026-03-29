@@ -2,6 +2,7 @@ import { eq, desc } from 'drizzle-orm';
 import * as schema from '../schema';
 import { moments, InsertMoment, SelectMoment } from '../schema';
 import { DbInstance } from '../client';
+import { enqueueSync } from '../../services/sync/outbox';
 
 // ─── UUID generation ──────────────────────────────────────────────────────────
 
@@ -22,7 +23,8 @@ function generateUUID(): string {
 
 export async function createMoment(
   db: DbInstance,
-  input: { text: string; mood?: string; tags?: string }
+  input: { text: string; mood?: string; tags?: string },
+  syncEnabled = false
 ): Promise<SelectMoment> {
   const now = Date.now();
   const id = generateUUID();
@@ -35,9 +37,25 @@ export async function createMoment(
     updatedAt: now,
   };
 
-  const result = await db.insert(moments).values(values).returning();
+  let created: SelectMoment;
 
-  // Keep standalone FTS5 in sync
+  await db.$client.withExclusiveTransactionAsync(async () => {
+    // Insert the moment
+    const result = await db.insert(moments).values(values).returning();
+    created = result[0];
+
+    // Conditionally enqueue for sync
+    if (syncEnabled) {
+      await enqueueSync(db, {
+        entity: 'moment',
+        entityId: id,
+        op: 'upsert',
+        payload: JSON.stringify(created),
+      });
+    }
+  });
+
+  // Keep standalone FTS5 in sync (outside transaction — best effort)
   try {
     await db.$client.runAsync(
       `INSERT INTO moments_fts(text, id) VALUES (?, ?)`,
@@ -47,7 +65,7 @@ export async function createMoment(
     // FTS5 not available — degraded gracefully
   }
 
-  return result[0];
+  return created!;
 }
 
 // ─── Read ─────────────────────────────────────────────────────────────────────
@@ -78,16 +96,32 @@ export async function getMomentById(
 export async function updateMoment(
   db: DbInstance,
   id: string,
-  input: { text?: string; mood?: string | null; tags?: string | null }
+  input: { text?: string; mood?: string | null; tags?: string | null },
+  syncEnabled = false
 ): Promise<SelectMoment | undefined> {
-  const result = await db
-    .update(moments)
-    .set({ ...input, updatedAt: Date.now() })
-    .where(eq(moments.id, id))
-    .returning();
+  let updated: SelectMoment | undefined;
 
-  // Keep standalone FTS5 in sync
-  if (result[0] && input.text !== undefined) {
+  await db.$client.withExclusiveTransactionAsync(async () => {
+    const result = await db
+      .update(moments)
+      .set({ ...input, updatedAt: Date.now() })
+      .where(eq(moments.id, id))
+      .returning();
+
+    updated = result[0];
+
+    if (updated && syncEnabled) {
+      await enqueueSync(db, {
+        entity: 'moment',
+        entityId: id,
+        op: 'upsert',
+        payload: JSON.stringify(updated),
+      });
+    }
+  });
+
+  // Keep standalone FTS5 in sync (outside transaction — best effort)
+  if (updated && input.text !== undefined) {
     try {
       await db.$client.runAsync(
         `DELETE FROM moments_fts WHERE id = ?`,
@@ -95,22 +129,37 @@ export async function updateMoment(
       );
       await db.$client.runAsync(
         `INSERT INTO moments_fts(text, id) VALUES (?, ?)`,
-        [result[0].text, id]
+        [updated.text, id]
       );
     } catch {
       // FTS5 not available — degraded gracefully
     }
   }
 
-  return result[0];
+  return updated;
 }
 
 // ─── Delete ───────────────────────────────────────────────────────────────────
 
-export async function deleteMoment(db: DbInstance, id: string): Promise<void> {
-  await db.delete(moments).where(eq(moments.id, id));
+export async function deleteMoment(
+  db: DbInstance,
+  id: string,
+  syncEnabled = false
+): Promise<void> {
+  await db.$client.withExclusiveTransactionAsync(async () => {
+    await db.delete(moments).where(eq(moments.id, id));
 
-  // Keep standalone FTS5 in sync
+    if (syncEnabled) {
+      await enqueueSync(db, {
+        entity: 'moment',
+        entityId: id,
+        op: 'delete',
+        payload: JSON.stringify({ id }),
+      });
+    }
+  });
+
+  // Keep standalone FTS5 in sync (outside transaction — best effort)
   try {
     await db.$client.runAsync(
       `DELETE FROM moments_fts WHERE id = ?`,
