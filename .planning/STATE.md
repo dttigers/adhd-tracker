@@ -56,6 +56,9 @@ Recent decisions affecting current work:
 - Phase 2 Plan 04: LockOverlay rendered in _layout.tsx using View wrapper + StyleSheet.absoluteFillObject + zIndex 9999 — covers tab bar and all navigators
 - Phase 2 Plan 04: Disabling lock requires authenticate() before disableLock() — prevents bypass without biometric/PIN
 - Phase 2 Plan 04: AppState callback uses lockEnabledRef/timeoutSecondsRef to avoid stale closures
+- Phase 2 Plan 02: Tags stored as JSON string in SQLite; caller serializes string[] with JSON.stringify at capture time
+- Phase 2 Plan 02: No @expo/vector-icons installed — chevron rendered via unicode character rather than adding dependency
+- Phase 2 Plan 02: AddDetailsSection pre-measures content height off-screen before first expand to avoid zero-height snap
 - Roadmap: Phase 3 (Sync) flagged for research pass before implementation — conflict resolution approach undecided
 - Roadmap: Statistical layer (Phase 4) deferred until after sync and reflection are live; needs real data corpus
 
@@ -72,7 +75,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 02-04-PLAN.md (privacy lock); 02-02 and 02-03 executing in parallel
+Stopped at: Completed 02-02-PLAN.md (capture form) and 02-04-PLAN.md (privacy lock); 02-03 remaining
 Resume file: None
 
 ---
