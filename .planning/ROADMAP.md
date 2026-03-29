@@ -62,13 +62,13 @@ Plans:
 4. User can edit or delete any past entry they created
 5. User can enable PIN or biometric lock so the app requires authentication on launch, and all journal data is stored in an encrypted local SQLite database with API secrets in secure storage
 
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 02-01: Local data layer — schema, migrations, encrypted SQLite
-- [ ] 02-02: Capture form — text, mood, tags, haptic feedback
-- [ ] 02-03: Timeline, search (FTS5), edit, and delete
-- [ ] 02-04: Privacy lock — PIN, biometric, secure store
+- [ ] 02-01-PLAN.md — Local data layer: encrypted SQLite with SQLCipher, Drizzle ORM schema, FTS5 search index, CRUD queries, tag constants
+- [ ] 02-02-PLAN.md — Capture form: card-style text input, expandable mood picker and tag chips, haptic save confirmation
+- [ ] 02-03-PLAN.md — Timeline on Reflect tab: FlashList with day grouping, FTS5 search, expand/edit/delete entries
+- [ ] 02-04-PLAN.md — Privacy lock: biometric and PIN authentication, lock overlay, Settings toggle, background timeout
 
 ---
 
@@ -135,7 +135,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Product Foundation | 2/2 | Complete | 2026-03-28 |
-| 2. Capture and Privacy | 0/TBD | Not started | - |
+| 2. Capture and Privacy | 0/4 | Planning complete | - |
 | 3. Sync and Reflection | 0/TBD | Not started | - |
 | 4. Statistical Insights | 0/TBD | Not started | - |
 
