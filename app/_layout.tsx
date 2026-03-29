@@ -11,13 +11,28 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Notifications from "expo-notifications";
 import { useOnboarding } from "@/src/hooks/useOnboarding";
 import { OnboardingFlow } from "@/src/components/onboarding/OnboardingFlow";
 import { usePrivacyLock } from "@/src/hooks/usePrivacyLock";
 import { LockOverlay } from "@/src/components/privacy/LockOverlay";
 import { SyncProvider } from "@/src/hooks/useSync";
+import { rescheduleForRotation } from "@/src/services/notifications/NotificationService";
 
 export { ErrorBoundary } from "expo-router";
+
+// ─── Notification handler ─────────────────────────────────────────────────────
+// REQUIRED for iOS foreground notifications — must be called before any notification fires.
+// Badge is off to avoid pressure/urgency; sound is off for a calm experience.
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
 
 SplashScreen.preventAutoHideAsync();
 
@@ -43,6 +58,25 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, isLoading]);
+
+  // On every app open: track last_open_date for the re-engagement nudge,
+  // and rotate the daily notification prompt.
+  useEffect(() => {
+    const today = new Date();
+    const dateStr = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, '0'),
+      String(today.getDate()).padStart(2, '0'),
+    ].join('-');
+
+    AsyncStorage.setItem('last_open_date', dateStr).catch((err) => {
+      console.warn('[Layout] Failed to write last_open_date:', err);
+    });
+
+    rescheduleForRotation().catch((err) => {
+      console.warn('[Layout] Failed to reschedule notification rotation:', err);
+    });
+  }, []);
 
   if (!fontsLoaded || isLoading) {
     return null;
