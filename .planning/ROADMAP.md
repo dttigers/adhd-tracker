@@ -112,7 +112,7 @@ Plans:
 
 **Research flag**: Standard patterns — SQL aggregation and React Native charting are well-documented; verify Victory Native New Architecture compatibility before implementation
 
-**Key technical components**: Drizzle live queries for aggregations, date-fns 3, Victory Native or equivalent charting library (New Architecture compatible), configurable time-range selector, "not enough data" graceful state (< 7 entries)
+**Key technical components**: react-native-gifted-charts (SVG-based, no Skia), date-fns 3, configurable time-range selector, "not enough data" graceful state (< 7 entries)
 
 **Success Criteria** (what must be TRUE when this phase completes):
 1. User can view a mood trend chart filtered to the last week, last month, or all time — the chart updates without a network call
@@ -121,11 +121,11 @@ Plans:
 4. A user with fewer than 7 entries sees a warm, informative "not enough data yet" state — no broken charts, no empty grids, no shame language
 5. All statistical views are fully functional with no network connectivity — every computation runs against local SQLite data with no LLM dependency
 
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Statistical aggregations — mood trend, tag frequency, tag clusters
-- [ ] 04-02: Correlation views and Insights UI (charts, time-range filter, empty state)
+- [ ] 04-01-PLAN.md — Data layer: install charting deps, mood valence mapping, SQL aggregation queries, useInsights hook
+- [ ] 04-02-PLAN.md — Insight widgets and dashboard: mood trend chart, tag frequency bars, tag clusters, correlations, time range selector, empty state
 
 ---
 
@@ -138,7 +138,7 @@ Plans:
 | 1. Product Foundation | 2/2 | Complete | 2026-03-28 |
 | 2. Capture and Privacy | 4/4 | Complete | 2026-03-29 |
 | 3. Sync and Reflection | 5/5 | Complete | 2026-03-29 |
-| 4. Statistical Insights | 0/TBD | Not started | - |
+| 4. Statistical Insights | 0/2 | Not started | - |
 
 ---
 *Roadmap created: 2026-03-28*
