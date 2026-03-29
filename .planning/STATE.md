@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 3 of 4 (Sync and Reflection) — In progress
-Plan: 1 of 5 in Phase 3
+Plan: 2 of 5 in Phase 3
 Status: In progress
-Last activity: 2026-03-29 — Completed 03-01-PLAN.md (foundation: UUID migration, sync tables, Supabase client)
+Last activity: 2026-03-29 — Completed 03-02-PLAN.md (sync engine: outbox helpers, SyncManager, useSync context)
 
-Progress: [██████░░░░] 60%
+Progress: [███████░░░] 65%
 
 ## Performance Metrics
 
@@ -29,10 +29,10 @@ Progress: [██████░░░░] 60%
 |-------|-------|-------|----------|
 | 1 | 2 | ~20min | ~10min |
 | 2 | 4 | ~15min | ~4min |
-| 3 | 1 | ~3min | ~3min |
+| 3 | 2 | ~8min | ~4min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (5min), 02-02 (3min), 02-04 (2min), 02-03 (4min), 03-01 (3min)
+- Last 5 plans: 02-02 (3min), 02-04 (2min), 02-03 (4min), 03-01 (3min), 03-02 (5min)
 - Trend: Stable at ~3-5min/plan
 
 *Updated after each plan completion*
@@ -62,6 +62,10 @@ Recent decisions affecting current work:
 - Phase 3 Plan 01: FTS5 switched from content-synced (rowid=INTEGER) to standalone — TEXT UUID incompatible with content_rowid
 - Phase 3 Plan 01: Supabase client NOT imported at app startup — deferred to sync engine (Plan 02) and auth (Plan 04)
 - Phase 3 Plan 01: expo-sqlite/localStorage/install must be first import in supabase.ts to patch global localStorage
+- Phase 3 Plan 02: Outbox enqueue is conditional on syncEnabled param (default false) — outbox stays empty until user opts into sync
+- Phase 3 Plan 02: useSync.tsx (not .ts) — SyncProvider returns JSX, requires .tsx extension for TypeScript
+- Phase 3 Plan 02: SyncProvider NOT wired into app layout — deferred to Plan 04 when auth context is available
+- Phase 3 Plan 02: FTS5 sync is outside the atomic transaction (best-effort); only domain + outbox are transactional
 
 ### Pending Todos
 
@@ -75,7 +79,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 03-01-PLAN.md — Phase 3 Plan 1 (foundation) complete
+Stopped at: Completed 03-02-PLAN.md — Phase 3 Plan 2 (sync engine) complete
 Resume file: None
 
 ---
