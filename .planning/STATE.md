@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Help the user understand how they operate with ADHD so they can work with their brain, not against it.
-**Current focus:** Phase 2 complete — ready for Phase 3
+**Current focus:** Phase 3 in progress
 
 ## Current Position
 
 Phase: 3 of 4 (Sync and Reflection) — In progress
-Plan: 2 of 5 in Phase 3
+Plan: 3 of 5 in Phase 3
 Status: In progress
-Last activity: 2026-03-29 — Completed 03-02-PLAN.md (sync engine: outbox helpers, SyncManager, useSync context)
+Last activity: 2026-03-29 — Completed 03-03-PLAN.md (reflection wizard: queries, prompts, hook, modal UI)
 
-Progress: [███████░░░] 65%
+Progress: [████████░░] 70%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 4.7 min
-- Total execution time: ~33 min
+- Total plans completed: 8
+- Average duration: 4.6 min
+- Total execution time: ~37 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [███████░░░] 65%
 |-------|-------|-------|----------|
 | 1 | 2 | ~20min | ~10min |
 | 2 | 4 | ~15min | ~4min |
-| 3 | 2 | ~8min | ~4min |
+| 3 | 3 | ~12min | ~4min |
 
 **Recent Trend:**
-- Last 5 plans: 02-02 (3min), 02-04 (2min), 02-03 (4min), 03-01 (3min), 03-02 (5min)
+- Last 5 plans: 02-04 (2min), 02-03 (4min), 03-01 (3min), 03-02 (5min), 03-03 (4min)
 - Trend: Stable at ~3-5min/plan
 
 *Updated after each plan completion*
@@ -66,6 +66,9 @@ Recent decisions affecting current work:
 - Phase 3 Plan 02: useSync.tsx (not .ts) — SyncProvider returns JSX, requires .tsx extension for TypeScript
 - Phase 3 Plan 02: SyncProvider NOT wired into app layout — deferred to Plan 04 when auth context is available
 - Phase 3 Plan 02: FTS5 sync is outside the atomic transaction (best-effort); only domain + outbox are transactional
+- Phase 3 Plan 03: Date-seeded prompt selection — OPEN_PROMPTS and CHOICE_QUESTIONS indexed by date string charCode sum % length so same prompt appears all day
+- Phase 3 Plan 03: skip() is a named no-op in useReflection — the modal caller handles closing; no penalty or side effects on skip
+- Phase 3 Plan 03: TodayDrawer starts collapsed — context is opt-in per ADHD UX principle (don't overwhelm on open)
 
 ### Pending Todos
 
@@ -79,7 +82,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 03-02-PLAN.md — Phase 3 Plan 2 (sync engine) complete
+Stopped at: Completed 03-03-PLAN.md — Phase 3 Plan 3 (reflection wizard) complete
 Resume file: None
 
 ---
