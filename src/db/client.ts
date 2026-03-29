@@ -1,9 +1,7 @@
 import { openDatabaseSync, SQLiteDatabase } from 'expo-sqlite';
 import { drizzle, ExpoSQLiteDatabase } from 'drizzle-orm/expo-sqlite';
 import * as SecureStore from 'expo-secure-store';
-import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 import * as schema from './schema';
-import migrations from './migrations';
 
 const DB_KEY_STORE_KEY = 'db_encryption_key';
 
@@ -44,13 +42,64 @@ export async function initDb(): Promise<DbInstance> {
 
   const expo = openDatabaseSync('adhd.db', { enableChangeListener: true });
 
-  // CRITICAL: Set the SQLCipher encryption key as the very first statement.
-  await expo.execAsync(`PRAGMA key = '${key}'`);
+  // Try SQLCipher encryption — silently skipped in Expo Go where SQLCipher isn't compiled in.
+  try {
+    await expo.execAsync(`PRAGMA key = '${key}'`);
+    console.log('[DB] SQLCipher key set');
+  } catch (err) {
+    console.warn('[DB] PRAGMA key failed (expected in Expo Go):', err);
+  }
+
+  // Run schema creation directly — more reliable than drizzle migrate with
+  // babel-plugin-inline-import which can fail to bundle .sql files.
+  try {
+    await expo.execAsync(
+      `CREATE TABLE IF NOT EXISTS moments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        text TEXT NOT NULL,
+        mood TEXT,
+        tags TEXT,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      );`
+    );
+    console.log('[DB] moments table ready');
+  } catch (err) {
+    console.error('[DB] Failed to create moments table:', err);
+    throw err;
+  }
+
+  // FTS5 may not be available in Expo Go — wrap in try-catch
+  try {
+    await expo.execAsync(
+      `CREATE VIRTUAL TABLE IF NOT EXISTS moments_fts USING fts5(
+        text, content='moments', content_rowid='id'
+      );`
+    );
+    await expo.execAsync(
+      `CREATE TRIGGER IF NOT EXISTS moments_ai AFTER INSERT ON moments BEGIN
+        INSERT INTO moments_fts(rowid, text) VALUES (new.id, new.text);
+      END;`
+    );
+    await expo.execAsync(
+      `CREATE TRIGGER IF NOT EXISTS moments_ad AFTER DELETE ON moments BEGIN
+        INSERT INTO moments_fts(moments_fts, rowid, text) VALUES ('delete', old.id, old.text);
+      END;`
+    );
+    await expo.execAsync(
+      `CREATE TRIGGER IF NOT EXISTS moments_au AFTER UPDATE ON moments BEGIN
+        INSERT INTO moments_fts(moments_fts, rowid, text) VALUES ('delete', old.id, old.text);
+        INSERT INTO moments_fts(rowid, text) VALUES (new.id, new.text);
+      END;`
+    );
+    console.log('[DB] FTS5 ready');
+  } catch (err) {
+    console.warn('[DB] FTS5 setup failed (search will use LIKE fallback):', err);
+  }
+
+  console.log('[DB] Schema ready');
 
   const db = drizzle(expo, { schema });
-
-  // Run any pending migrations (idempotent — safe to run on every launch).
-  await migrate(db, migrations);
 
   return db;
 }

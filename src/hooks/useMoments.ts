@@ -48,8 +48,10 @@ export function useMoments(): UseMomentsResult {
       setError(null);
       const db = await getDb();
       const data = await dbGetMoments(db, { limit: DEFAULT_LIMIT });
+      console.log('[useMoments] Loaded', data.length, 'moments');
       setMomentsList(data);
     } catch (err) {
+      console.warn('[useMoments] loadMoments error:', err);
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
       setLoading(false);
@@ -70,9 +72,11 @@ export function useMoments(): UseMomentsResult {
       try {
         const db = await getDb();
         const created = await dbCreateMoment(db, input);
+        console.log('[useMoments] Created moment:', created?.id);
         await loadMoments();
         return created;
       } catch (err) {
+        console.warn('[useMoments] createMoment error:', err);
         setError(err instanceof Error ? err : new Error(String(err)));
         return null;
       }

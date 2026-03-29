@@ -84,15 +84,28 @@ export async function searchMoments(
     return getMoments(db);
   }
 
-  // Access the underlying expo-sqlite instance for the raw FTS5 query.
   const rawClient = db.$client;
-  const results = await rawClient.getAllAsync<SelectMoment>(
-    `SELECT m.id, m.text, m.mood, m.tags, m.created_at AS createdAt, m.updated_at AS updatedAt
-     FROM moments m
-     JOIN moments_fts fts ON m.id = fts.rowid
-     WHERE moments_fts MATCH ?
-     ORDER BY rank`,
-    [`${query.trim()}*`]
-  );
-  return results;
+
+  // Try FTS5 first, fall back to LIKE if FTS5 table doesn't exist
+  try {
+    const results = await rawClient.getAllAsync<SelectMoment>(
+      `SELECT m.id, m.text, m.mood, m.tags, m.created_at AS createdAt, m.updated_at AS updatedAt
+       FROM moments m
+       JOIN moments_fts fts ON m.id = fts.rowid
+       WHERE moments_fts MATCH ?
+       ORDER BY rank`,
+      [`${query.trim()}*`]
+    );
+    return results;
+  } catch {
+    // FTS5 not available — use LIKE fallback
+    const results = await rawClient.getAllAsync<SelectMoment>(
+      `SELECT id, text, mood, tags, created_at AS createdAt, updated_at AS updatedAt
+       FROM moments
+       WHERE text LIKE ?
+       ORDER BY created_at DESC`,
+      [`%${query.trim()}%`]
+    );
+    return results;
+  }
 }
