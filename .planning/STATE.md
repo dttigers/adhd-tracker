@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 3 of 4 (Sync and Reflection) — In progress
-Plan: 3 of 5 in Phase 3
+Plan: 4 of 5 in Phase 3
 Status: In progress
-Last activity: 2026-03-29 — Completed 03-03-PLAN.md (reflection wizard: queries, prompts, hook, modal UI)
+Last activity: 2026-03-29 — Completed 03-04-PLAN.md (sync UI wiring: EmailOtpFlow, SyncProvider, Settings sync section, suggestion card, tab badge)
 
-Progress: [████████░░] 70%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
@@ -32,8 +32,8 @@ Progress: [████████░░] 70%
 | 3 | 3 | ~12min | ~4min |
 
 **Recent Trend:**
-- Last 5 plans: 02-04 (2min), 02-03 (4min), 03-01 (3min), 03-02 (5min), 03-03 (4min)
-- Trend: Stable at ~3-5min/plan
+- Last 5 plans: 02-03 (4min), 03-01 (3min), 03-02 (5min), 03-03 (4min), 03-04 (9min)
+- Trend: Stable at ~4-9min/plan
 
 *Updated after each plan completion*
 
@@ -69,6 +69,9 @@ Recent decisions affecting current work:
 - Phase 3 Plan 03: Date-seeded prompt selection — OPEN_PROMPTS and CHOICE_QUESTIONS indexed by date string charCode sum % length so same prompt appears all day
 - Phase 3 Plan 03: skip() is a named no-op in useReflection — the modal caller handles closing; no penalty or side effects on skip
 - Phase 3 Plan 03: TodayDrawer starts collapsed — context is opt-in per ADHD UX principle (don't overwhelm on open)
+- Phase 3 Plan 04: SyncProvider placed after onboarding/font loading guard in _layout.tsx — db must be ready before SyncProvider mounts
+- Phase 3 Plan 04: Settings tab badge uses 2s AsyncStorage polling — no native change listener in React Native
+- Phase 3 Plan 04: Email OTP uses signInWithOtp with no emailRedirectTo — triggers code flow (not magic link)
 
 ### Pending Todos
 
@@ -82,7 +85,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 03-03-PLAN.md — Phase 3 Plan 3 (reflection wizard) complete
+Stopped at: Completed 03-04-PLAN.md — Phase 3 Plan 4 (sync UI wiring) complete
 Resume file: None
 
 ---
