@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 
 ## Current Position
 
-Phase: 3 of 4 (Sync and Reflection) — In progress
-Plan: 4 of 5 in Phase 3
-Status: In progress
-Last activity: 2026-03-29 — Completed 03-04-PLAN.md (sync UI wiring: EmailOtpFlow, SyncProvider, Settings sync section, suggestion card, tab badge)
+Phase: 3 of 4 (Sync and Reflection) — Complete
+Plan: 5 of 5 in Phase 3
+Status: Phase complete
+Last activity: 2026-03-29 — Completed 03-05-PLAN.md (notifications, WelcomeBackCard, Settings reminders)
 
-Progress: [████████░░] 75%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 4.6 min
-- Total execution time: ~37 min
+- Total plans completed: 9
+- Average duration: 4.3 min
+- Total execution time: ~39 min
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [████████░░] 75%
 |-------|-------|-------|----------|
 | 1 | 2 | ~20min | ~10min |
 | 2 | 4 | ~15min | ~4min |
-| 3 | 3 | ~12min | ~4min |
+| 3 | 5 | ~24min | ~5min |
 
 **Recent Trend:**
-- Last 5 plans: 02-03 (4min), 03-01 (3min), 03-02 (5min), 03-03 (4min), 03-04 (9min)
-- Trend: Stable at ~4-9min/plan
+- Last 5 plans: 03-01 (3min), 03-02 (5min), 03-03 (4min), 03-04 (9min), 03-05 (3min)
+- Trend: Stable at ~3-9min/plan
 
 *Updated after each plan completion*
 
@@ -72,6 +72,9 @@ Recent decisions affecting current work:
 - Phase 3 Plan 04: SyncProvider placed after onboarding/font loading guard in _layout.tsx — db must be ready before SyncProvider mounts
 - Phase 3 Plan 04: Settings tab badge uses 2s AsyncStorage polling — no native change listener in React Native
 - Phase 3 Plan 04: Email OTP uses signInWithOtp with no emailRedirectTo — triggers code flow (not magic link)
+- Phase 3 Plan 05: Notification prompt rotation via rescheduleForRotation on app open — DAILY trigger repeats same body, must reschedule to change prompt
+- Phase 3 Plan 05: WelcomeBackCard dismissed state in React state only (not persisted) — one appearance per return session is the intended behavior
+- Phase 3 Plan 05: last_open_date written on every app open in _layout useEffect
 
 ### Pending Todos
 
@@ -85,7 +88,7 @@ None.
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 03-04-PLAN.md — Phase 3 Plan 4 (sync UI wiring) complete
+Stopped at: Completed 03-05-PLAN.md — Phase 3 complete (notifications, WelcomeBackCard, Settings reminders)
 Resume file: None
 
 ---
