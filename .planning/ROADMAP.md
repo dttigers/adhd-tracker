@@ -91,13 +91,14 @@ Plans:
 4. User can open the reflection prompt and complete a 3-5 question ADHD-specific wizard that shows today's logged entries as context, then save the reflection offline-first
 5. User can skip a reflection without any penalty, guilt message, or failure language — and if they have not opened the app in several days, the re-engagement nudge uses warm, non-judgmental language with no streak or absence framing
 
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 03-01: Sync engine — persistent write queue, retry, conflict resolution
-- [ ] 03-02: Cloud backend — Supabase schema and API integration
-- [ ] 03-03: Daily reflection — wizard modal, ADHD prompts, offline-first save
-- [ ] 03-04: Notifications — opt-in scheduling, re-engagement nudge copy
+- [ ] 03-01-PLAN.md — Foundation: install deps, UUID migration, sync_queue + reflections tables, Supabase client
+- [ ] 03-02-PLAN.md — Sync engine: outbox enqueue/dequeue, SyncManager with backoff, NetInfo, useSync context
+- [ ] 03-03-PLAN.md — Reflection wizard: 3-question modal, today's entries drawer, offline-first save
+- [ ] 03-04-PLAN.md — Auth + Sync UI: Email OTP, Settings sync section, suggestion card, tab badge
+- [ ] 03-05-PLAN.md — Notifications + nudge: daily reminder service, Settings time picker, welcome-back card
 
 ---
 
