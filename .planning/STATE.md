@@ -9,12 +9,12 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 
 ## Current Position
 
-Phase: 3 of 4 (Sync and Reflection) — COMPLETE
-Plan: 5 of 5 in Phase 3
-Status: Phase 3 verified, ready to plan Phase 4
-Last activity: 2026-03-29 — Phase 3 executed and verified (5/5 must-haves pass)
+Phase: 4 of 4 (Statistical Insights) — In progress
+Plan: 1 of 2 in Phase 4
+Status: In progress
+Last activity: 2026-03-29 — Completed 04-01-PLAN.md (data layer: queries, valence constant, useInsights hook)
 
-Progress: [████████░░] 75%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
@@ -75,6 +75,10 @@ Recent decisions affecting current work:
 - Phase 3 Plan 05: Notification prompt rotation via rescheduleForRotation on app open — DAILY trigger repeats same body, must reschedule to change prompt
 - Phase 3 Plan 05: WelcomeBackCard dismissed state in React state only (not persisted) — one appearance per return session is the intended behavior
 - Phase 3 Plan 05: last_open_date written on every app open in _layout useEffect
+- Phase 4 Plan 01: date-fns was not installed despite RESEARCH.md stating "already installed" — installed via npm
+- Phase 4 Plan 01: useFocusEffect imported from expo-router (not @react-navigation/native) — matches reflect.tsx pattern
+- Phase 4 Plan 01: TimeRange type defined in queries/insights.ts, re-exported from useInsights.ts for single import point
+- Phase 4 Plan 01: InsightsStats type defined in useInsights.ts with typed row shapes for each query result
 
 ### Pending Todos
 
@@ -82,12 +86,12 @@ None.
 
 ### Blockers/Concerns
 
-- Phase 4: Victory Native chart library needs New Architecture compatibility verification before implementation
+- Phase 4 Plan 02: Charting library selection resolved — react-native-gifted-charts (SVG-based) installed; Victory Native XL risk confirmed and avoided
 
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Phase 3 complete and verified; ready to plan Phase 4 (Statistical Insights)
+Stopped at: Completed 04-01-PLAN.md — data layer complete; ready for 04-02 (UI widgets)
 Resume file: None
 
 ---
