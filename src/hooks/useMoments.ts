@@ -8,6 +8,7 @@ import {
   searchMoments as dbSearchMoments,
 } from '../db/queries/moments';
 import { SelectMoment } from '../db/schema';
+import { useSync } from './useSync';
 
 const DEFAULT_LIMIT = 50;
 
@@ -41,6 +42,7 @@ export function useMoments(): UseMomentsResult {
   const [momentsList, setMomentsList] = useState<SelectMoment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+  const { syncEnabled } = useSync();
 
   const loadMoments = useCallback(async () => {
     try {
@@ -71,7 +73,7 @@ export function useMoments(): UseMomentsResult {
     }): Promise<SelectMoment | null> => {
       try {
         const db = await getDb();
-        const created = await dbCreateMoment(db, input);
+        const created = await dbCreateMoment(db, input, syncEnabled);
         console.log('[useMoments] Created moment:', created?.id);
         await loadMoments();
         return created;
@@ -81,7 +83,7 @@ export function useMoments(): UseMomentsResult {
         return null;
       }
     },
-    [loadMoments]
+    [loadMoments, syncEnabled]
   );
 
   const updateMoment = useCallback(
@@ -91,7 +93,7 @@ export function useMoments(): UseMomentsResult {
     ): Promise<SelectMoment | null> => {
       try {
         const db = await getDb();
-        const updated = await dbUpdateMoment(db, id, input);
+        const updated = await dbUpdateMoment(db, id, input, syncEnabled);
         await loadMoments();
         return updated ?? null;
       } catch (err) {
@@ -99,20 +101,20 @@ export function useMoments(): UseMomentsResult {
         return null;
       }
     },
-    [loadMoments]
+    [loadMoments, syncEnabled]
   );
 
   const deleteMoment = useCallback(
     async (id: string): Promise<void> => {
       try {
         const db = await getDb();
-        await dbDeleteMoment(db, id);
+        await dbDeleteMoment(db, id, syncEnabled);
         await loadMoments();
       } catch (err) {
         setError(err instanceof Error ? err : new Error(String(err)));
       }
     },
-    [loadMoments]
+    [loadMoments, syncEnabled]
   );
 
   const searchMoments = useCallback(async (query: string): Promise<void> => {
