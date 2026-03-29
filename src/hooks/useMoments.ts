@@ -21,10 +21,10 @@ export interface UseMomentsResult {
     tags?: string;
   }) => Promise<SelectMoment | null>;
   updateMoment: (
-    id: number,
+    id: string,
     input: { text?: string; mood?: string | null; tags?: string | null }
   ) => Promise<SelectMoment | null>;
-  deleteMoment: (id: number) => Promise<void>;
+  deleteMoment: (id: string) => Promise<void>;
   searchMoments: (query: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -86,7 +86,7 @@ export function useMoments(): UseMomentsResult {
 
   const updateMoment = useCallback(
     async (
-      id: number,
+      id: string,
       input: { text?: string; mood?: string | null; tags?: string | null }
     ): Promise<SelectMoment | null> => {
       try {
@@ -103,7 +103,7 @@ export function useMoments(): UseMomentsResult {
   );
 
   const deleteMoment = useCallback(
-    async (id: number): Promise<void> => {
+    async (id: string): Promise<void> => {
       try {
         const db = await getDb();
         await dbDeleteMoment(db, id);

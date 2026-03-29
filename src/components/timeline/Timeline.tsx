@@ -61,7 +61,7 @@ export function Timeline({
   loading,
   isSearching = false,
 }: TimelineProps) {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const { showActionSheetWithOptions } = useActionSheet();
 
   const handleLongPress = (moment: SelectMoment) => {
