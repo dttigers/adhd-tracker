@@ -9,10 +9,10 @@ Requirements for v1.0 Core Self-Discovery Loop. Each maps to roadmap phases.
 
 ### Product Foundation
 
-- [ ] **FOUND-01**: App enforces anti-shame UX rules — no streaks, no absence language, no empty calendar grids, no "you missed" notifications
-- [ ] **FOUND-02**: ADHD-specific prompt categories are defined (executive function, emotional regulation, hyperfocus, RSD, sensory, time blindness)
-- [ ] **FOUND-03**: Design system established with NativeWind — color palette, typography, spacing, component primitives
-- [ ] **FOUND-04**: App navigation shell with tab-based routing (Capture, Reflect, Insights, Settings)
+- [x] **FOUND-01**: App enforces anti-shame UX rules — no streaks, no absence language, no empty calendar grids, no "you missed" notifications
+- [x] **FOUND-02**: ADHD-specific prompt categories are defined (executive function, emotional regulation, hyperfocus, RSD, sensory, time blindness)
+- [x] **FOUND-03**: Design system established with NativeWind — color palette, typography, spacing, component primitives
+- [x] **FOUND-04**: App navigation shell with tab-based routing (Capture, Reflect, Insights, Settings)
 
 ### Capture
 

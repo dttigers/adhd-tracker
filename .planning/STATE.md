@@ -5,33 +5,33 @@
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Help the user understand how they operate with ADHD so they can work with their brain, not against it.
-**Current focus:** Phase 1 — Product Foundation
+**Current focus:** Phase 1 complete — ready for Phase 2
 
 ## Current Position
 
-Phase: 1 of 4 (Product Foundation)
-Plan: 1 of TBD in current phase
-Status: In progress
-Last activity: 2026-03-28 — Completed 01-01-PLAN.md (scaffold + design system)
+Phase: 1 of 4 (Product Foundation) — COMPLETE
+Plan: 2 of 2 in Phase 1
+Status: Phase 1 verified, ready to plan Phase 2
+Last activity: 2026-03-28 — Phase 1 executed and verified (4/4 must-haves pass)
 
-Progress: [█░░░░░░░░░] ~10%
+Progress: [██░░░░░░░░] 25%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 8 min
-- Total execution time: 8 min
+- Total plans completed: 2
+- Average duration: 10 min
+- Total execution time: ~20 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-product-foundation | 1 | 8 min | 8 min |
+| 1 | 2 | ~20min | ~10min |
 
 **Recent Trend:**
-- Last 5 plans: 8 min
-- Trend: —
+- Last 5 plans: 01-01 (8min), 01-02 (12min)
+- Trend: Stable
 
 *Updated after each plan completion*
 
@@ -42,13 +42,14 @@ Progress: [█░░░░░░░░░] ~10%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Roadmap: Anti-shame UX rules established as Phase 1 blocker — no shame mechanics permitted in any subsequent phase
+- Phase 1: Anti-shame UX rules established — no shame mechanics permitted in any subsequent phase (src/rules/anti-shame.md)
+- Phase 1: SDK 54 (not 55) — Expo Go App Store only supports SDK 54; SDK 55 requires TestFlight
+- Phase 1: Onboarding as inline component, not Expo Router route — avoids state sync issues with useOnboarding hook
+- Phase 1: NativeWind v4.2.3 confirmed working with SDK 54
+- Phase 1: Typography: Nunito (body/UI) + DM Sans (headings)
+- Phase 1: Earth-tone dark palette: surface (#1A1612/#2A2219/#362D20), accent (#C8956C/#A07850/#E8C9A0), text (#F5EDD8/#B8A898/#7A6A5A)
 - Roadmap: Phase 3 (Sync) flagged for research pass before implementation — conflict resolution approach undecided
 - Roadmap: Statistical layer (Phase 4) deferred until after sync and reflection are live; needs real data corpus
-- 01-01: NativeWind v4.2.3 + Expo SDK 55 installed successfully; TypeScript compiles cleanly (runtime verification needed)
-- 01-01: Earth-tone dark palette locked — surface (#1A1612/#2A2219/#362D20), accent (#C8956C), text (#F5EDD8)
-- 01-01: Typography: Nunito (body) + DM Sans (headings); design tokens in tailwind.config.js + mirrored in src/constants/
-- 01-01: Four tabs: Capture (default), Reflect, Insights, Settings with Ionicons
 
 ### Pending Todos
 
@@ -58,12 +59,11 @@ None.
 
 - Phase 3: Sync implementation approach undecided — Supabase Realtime vs. custom write queue vs. WatermelonDB sync; research pass required before planning
 - Phase 4: Victory Native chart library needs New Architecture compatibility verification before implementation
-- 01-01: NativeWind runtime visual verification (dark theme on device) not yet confirmed — verify during Plan 02 development
 
 ## Session Continuity
 
-Last session: 2026-03-28 19:50 UTC
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-03-28
+Stopped at: Phase 1 complete; ready to plan Phase 2 (Capture and Privacy)
 Resume file: None
 
 ---
