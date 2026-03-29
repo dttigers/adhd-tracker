@@ -7,22 +7,14 @@ import {
 } from "@expo-google-fonts/nunito";
 import { DMSans_500Medium, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
 import { useFonts } from "expo-font";
-import { Slot, useRouter, useSegments } from "expo-router";
+import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { useOnboarding } from "@/src/hooks/useOnboarding";
+import { OnboardingFlow } from "@/src/components/onboarding/OnboardingFlow";
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from "expo-router";
+export { ErrorBoundary } from "expo-router";
 
-export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: "(tabs)",
-};
-
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -35,33 +27,30 @@ export default function RootLayout() {
     DMSans_700Bold,
   });
 
-  const { isLoading: onboardingLoading, hasCompleted } = useOnboarding();
-  const router = useRouter();
-  const segments = useSegments();
+  const { isLoading, hasCompleted, completeOnboarding } = useOnboarding();
 
   useEffect(() => {
     if (fontError) throw fontError;
   }, [fontError]);
 
   useEffect(() => {
-    if (!fontsLoaded || onboardingLoading) return;
-
-    SplashScreen.hideAsync();
-
-    const inOnboarding = segments[0] === "onboarding";
-
-    if (!hasCompleted && !inOnboarding) {
-      // First launch — send to onboarding
-      router.replace("/onboarding");
-    } else if (hasCompleted && inOnboarding) {
-      // Already completed onboarding — send to main app
-      router.replace("/(tabs)");
+    if (fontsLoaded && !isLoading) {
+      SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, onboardingLoading, hasCompleted, segments, router]);
+  }, [fontsLoaded, isLoading]);
 
-  if (!fontsLoaded || onboardingLoading) {
+  if (!fontsLoaded || isLoading) {
     return null;
   }
 
-  return <Slot />;
+  if (!hasCompleted) {
+    return <OnboardingFlow onComplete={completeOnboarding} />;
+  }
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="+not-found" />
+    </Stack>
+  );
 }
