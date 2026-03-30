@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A personal ADHD self-discovery app that helps you understand how your brain works. Log moments as they happen — what occurred, how it felt, what was going on around you — then see patterns emerge over time through AI-powered insights and explorable data. Built mobile-first for capture in the moment, with daily reflection and long-term pattern recognition.
+A personal ADHD self-discovery app that helps you understand how your brain works. Log moments as they happen — what occurred, how it felt, what was going on around you — then see patterns emerge over time through statistical insights and explorable data views. Built mobile-first with Expo/React Native for capture in the moment, with daily reflection and local-first pattern recognition. Fully offline-capable, encrypted, and designed with anti-shame UX principles throughout.
 
 ## Core Value
 
@@ -12,63 +12,70 @@ Help the user understand how they operate with ADHD so they can work *with* thei
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Quick-capture logging from phone (what happened, emotional state, context) — v1.0
+- ✓ Daily reflection / end-of-day check-in — v1.0
+- ✓ Statistical trend analysis (frequency, correlations, time-based patterns) — v1.0
+- ✓ Explorable data views (charts, filters, timelines) — v1.0
+- ✓ Tagging / categorization of entries (traits, quirks, behaviors) — v1.0
+- ✓ Offline-first architecture with opt-in cloud sync — v1.0
+- ✓ Privacy lock (PIN/biometric) with encrypted storage — v1.0
+- ✓ Anti-shame UX (no streaks, no guilt, no absence framing) — v1.0
 
 ### Active
 
-- [ ] Quick-capture logging from phone (what happened, emotional state, context)
-- [ ] Daily reflection / end-of-day check-in
 - [ ] AI-powered pattern recognition (reads entries, surfaces non-obvious insights)
-- [ ] Statistical trend analysis (frequency, correlations, time-based patterns)
-- [ ] Explorable data views (charts, filters, timelines)
 - [ ] Long-term pattern reference (living document of "how I work")
-- [ ] Tagging / categorization of entries (traits, quirks, behaviors)
+- [ ] Psychoeducation layer tied to detected patterns
+- [ ] Server-side insight worker with provider-agnostic LLM abstraction
 
 ### Out of Scope
 
 - Social features / community — this is a personal tool first
 - Medication tracking — different domain, adds complexity
-- Therapist/coach sharing — may revisit, but not v1
-- Gamification — this is self-discovery, not habit building
-- AI/LLM pattern synthesis — deferred to v1.1 (needs real usage data first)
-- "Living document" / How I Work summary — deferred to v1.1 (depends on AI layer)
-
-## Current Milestone: v1.0 Core Self-Discovery Loop
-
-**Goal:** Ship a working app that lets you log ADHD moments, reflect daily, and see statistical patterns emerge — without AI. Build the data foundation that makes v1.1's AI insights trustworthy.
-
-**Target features:**
-- Product definition and anti-shame design foundation
-- Quick-capture moment logging (text + mood + context tags)
-- Timeline/history view with search
-- Privacy lock (PIN/biometric)
-- Cloud sync with offline-first architecture
-- Daily end-of-day reflection prompts
-- Statistical trend analysis (mood, energy, tag correlations)
-- Explorable data views (charts, filters, timelines)
+- Therapist/coach sharing — HIPAA implications, defer to v2+
+- Gamification with failure states — shame trigger for ADHD users
+- Streak mechanics / streak counters — clinically harmful, triggers shame spirals
+- Task management / to-do lists — wrong product, this is self-insight not productivity
+- OAuth / social login — email OTP sufficient, adds complexity
+- Video/audio entries — storage/bandwidth costs, text captures the insight
+- Real-time collaboration — single-user v1, multi-user later
 
 ## Context
 
-- User was diagnosed with ADHD less than a year ago and is in active self-discovery mode
-- The app is personal-first but should be architected so other users could be supported later
-- Phone is the primary capture device — logging must be fast and frictionless
-- This is deeply personal data — architecture should not preclude local-only or self-hosted options later
-- Insights are the real value — logging is just the input mechanism
+Shipped v1.0 with 6,522 LOC TypeScript across 128 files in 2 days.
+Tech stack: Expo SDK 54, React Native, NativeWind v4.2.3, Drizzle ORM, expo-sqlite (SQLCipher), Supabase, react-native-gifted-charts, date-fns.
+User was diagnosed with ADHD less than a year ago and is in active self-discovery mode.
+The app is personal-first but architected so other users could be supported later.
+Phone is the primary capture device — logging must be fast and frictionless.
+This is deeply personal data — architecture supports local-only or self-hosted options.
+
+**Known tech debt (6 items, 0 critical):**
+- Mood emoji display bug in 3 components (TimelineEntry, TimelineEntryExpanded, TodayDrawer)
+- Stale closure in useReflection.save (syncEnabled missing from deps)
+- 4 orphaned modules (adhd-categories.ts, queries/tags.ts, migrations.ts, spacing.ts/typography.ts)
 
 ## Constraints
 
-- **Platform**: Mobile-first (phone is primary capture device)
-- **UX**: Logging must be fast — if it takes more than a few seconds to capture a moment, it won't get used
-- **Architecture**: Multi-user capable eventually, but single-user is fine for v1
-- **AI**: Needs LLM integration for pattern analysis beyond simple statistics
+- **Platform**: Mobile-first (Expo SDK 54, React Native)
+- **UX**: Logging must complete in under 15 seconds — anti-shame rules enforced everywhere
+- **Architecture**: Multi-user capable eventually, but single-user for now
+- **AI**: Needs LLM integration for pattern analysis beyond simple statistics (v1.1 target)
+- **Privacy**: All data encrypted at rest, sync opt-in only
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Mobile-first approach | Phone is always with user, moments happen anywhere | — Pending |
-| Dual insight layer (AI + statistical) | Statistical catches frequency/correlation, AI catches nuance/context | — Pending |
-| Personal-first, multi-user later | Reduces v1 scope while keeping door open | — Pending |
+| Mobile-first with Expo SDK 54 | Phone is always with user; SDK 54 for Expo Go compatibility | ✓ Good — fast iteration, single codebase |
+| Anti-shame UX as foundational rule | ADHD users abandon apps that trigger guilt/shame | ✓ Good — zero violations across all phases |
+| Offline-first with opt-in sync | Personal data must work without network; sync is bonus | ✓ Good — full app works offline, sync gates clean |
+| SQLCipher encryption + FTS5 search | Privacy requirement + fast search on encrypted DB | ✓ Good — search works, encryption transparent |
+| Drizzle ORM with raw SQL for FTS5 | Drizzle doesn't model virtual tables; hybrid approach | ⚠️ Revisit — consider FTS5 helper abstraction |
+| Tags as JSON string in SQLite | Simple serialization, flexible schema | ✓ Good — works well for current scale |
+| NativeWind v4.2.3 for styling | Tailwind-style utilities, good DX | ✓ Good — consistent design system |
+| Date-seeded reflection prompts | Same prompt all day, rotates daily; reduces decision fatigue | ✓ Good — natural variation without overwhelm |
+| Curious explorer voice in insights | Patterns described neutrally ("interesting", "tends to") | ✓ Good — aligns with anti-shame core value |
+| Dual insight layer (AI + statistical) | Statistical catches frequency/correlation, AI catches nuance | — Pending (AI layer in v1.1) |
 
 ---
-*Last updated: 2026-03-28 after v1.0 milestone initialization*
+*Last updated: 2026-03-29 after v1.0 milestone*
