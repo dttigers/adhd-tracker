@@ -13,7 +13,7 @@ v1.0 Core Self-Discovery Loop delivers a working mobile app that lets the user l
 - [x] **Phase 1: Product Foundation** - Establish anti-shame design rules, ADHD prompt categories, design system, and app navigation shell
 - [x] **Phase 2: Capture and Privacy** - Build the offline-first moment logging loop, timeline, search, and privacy lock
 - [x] **Phase 3: Sync and Reflection** - Add cloud sync engine, daily reflection prompts, and gentle re-engagement
-- [ ] **Phase 4: Statistical Insights** - Surface mood trends, tag analysis, and correlation views from local data
+- [x] **Phase 4: Statistical Insights** - Surface mood trends, tag analysis, and correlation views from local data
 
 ## Phase Details
 
@@ -124,8 +124,8 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Data layer: install charting deps, mood valence mapping, SQL aggregation queries, useInsights hook
-- [ ] 04-02-PLAN.md — Insight widgets and dashboard: mood trend chart, tag frequency bars, tag clusters, correlations, time range selector, empty state
+- [x] 04-01-PLAN.md — Data layer: install charting deps, mood valence mapping, SQL aggregation queries, useInsights hook
+- [x] 04-02-PLAN.md — Insight widgets and dashboard: mood trend chart, tag frequency bars, tag clusters, correlations, time range selector, empty state
 
 ---
 
@@ -138,7 +138,7 @@ Plans:
 | 1. Product Foundation | 2/2 | Complete | 2026-03-28 |
 | 2. Capture and Privacy | 4/4 | Complete | 2026-03-29 |
 | 3. Sync and Reflection | 5/5 | Complete | 2026-03-29 |
-| 4. Statistical Insights | 0/2 | Not started | - |
+| 4. Statistical Insights | 2/2 | Complete | 2026-03-29 |
 
 ---
 *Roadmap created: 2026-03-28*

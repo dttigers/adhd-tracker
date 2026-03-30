@@ -53,12 +53,12 @@ Requirements for v1.0 Core Self-Discovery Loop. Each maps to roadmap phases.
 
 ### Statistical Insights
 
-- [ ] **STAT-01**: User can view mood trend chart over configurable time range (week / month / all)
-- [ ] **STAT-02**: User can view tag frequency analysis — most common tags, how often each appears
-- [ ] **STAT-03**: User can view tag cluster analysis — which tags appear together
-- [ ] **STAT-04**: User can view context correlations — e.g., emotional state by time of day, energy by activity
-- [ ] **STAT-05**: Insights show graceful "not enough data yet" state when fewer than 7 entries exist
-- [ ] **STAT-06**: All statistical views are computed from local data — fully offline, no LLM dependency
+- [x] **STAT-01**: User can view mood trend chart over configurable time range (week / month / all)
+- [x] **STAT-02**: User can view tag frequency analysis — most common tags, how often each appears
+- [x] **STAT-03**: User can view tag cluster analysis — which tags appear together
+- [x] **STAT-04**: User can view context correlations — e.g., emotional state by time of day, energy by activity
+- [x] **STAT-05**: Insights show graceful "not enough data yet" state when fewer than 7 entries exist
+- [x] **STAT-06**: All statistical views are computed from local data — fully offline, no LLM dependency
 
 ## v1.1 Requirements
 
