@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Help the user understand how they operate with ADHD so they can work with their brain, not against it.
-**Current focus:** Phase 3 complete — ready for Phase 4
+**Current focus:** All 4 phases complete — full app delivered
 
 ## Current Position
 
-Phase: 4 of 4 (Statistical Insights) — In progress
-Plan: 1 of 2 in Phase 4
-Status: In progress
-Last activity: 2026-03-29 — Completed 04-01-PLAN.md (data layer: queries, valence constant, useInsights hook)
+Phase: 4 of 4 (Statistical Insights) — COMPLETE
+Plan: 2 of 2 in Phase 4
+Status: All phases complete
+Last activity: 2026-03-29 — Completed 04-02-PLAN.md (insight widget components and dashboard screen)
 
-Progress: [████████░░] 80%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: 4.3 min
-- Total execution time: ~47 min
+- Total plans completed: 13
+- Average duration: 4.1 min
+- Total execution time: ~53 min
 
 **By Phase:**
 
@@ -30,10 +30,11 @@ Progress: [████████░░] 80%
 | 1 | 2 | ~20min | ~10min |
 | 2 | 4 | ~15min | ~4min |
 | 3 | 5 | ~24min | ~5min  |
+| 4 | 2 | ~6min  | ~3min  |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (3min), 03-02 (5min), 03-03 (4min), 03-04 (9min), 03-05 (3min)
-- Trend: Stable at ~3-9min/plan
+- Last 5 plans: 03-05 (3min), 04-01 (3min), 04-02 (3min)
+- Trend: Stable at ~3min/plan for Phase 4
 
 *Updated after each plan completion*
 
@@ -79,6 +80,10 @@ Recent decisions affecting current work:
 - Phase 4 Plan 01: useFocusEffect imported from expo-router (not @react-navigation/native) — matches reflect.tsx pattern
 - Phase 4 Plan 01: TimeRange type defined in queries/insights.ts, re-exported from useInsights.ts for single import point
 - Phase 4 Plan 01: InsightsStats type defined in useInsights.ts with typed row shapes for each query result
+- Phase 4 Plan 02: Widget card pattern — all insight widgets accept typed props from useInsights stats, never call hooks or DB directly
+- Phase 4 Plan 02: Curious explorer voice pattern established — patterns described as "interesting", "tends to", "seems"; never framed as good/bad
+- Phase 4 Plan 02: CorrelationCard uses 4 named time buckets (Morning/Afternoon/Evening/Night) instead of 24-hour chart — more readable on mobile
+- Phase 4 Plan 02: Insights screen heading is "Insights" — discovery space framing, not "Analytics" or "Reports"
 
 ### Pending Todos
 
@@ -86,12 +91,12 @@ None.
 
 ### Blockers/Concerns
 
-- Phase 4 Plan 02: Charting library selection resolved — react-native-gifted-charts (SVG-based) installed; Victory Native XL risk confirmed and avoided
+None — all 4 phases complete.
 
 ## Session Continuity
 
 Last session: 2026-03-29
-Stopped at: Completed 04-01-PLAN.md — data layer complete; ready for 04-02 (UI widgets)
+Stopped at: Completed 04-02-PLAN.md — all phases complete; full app delivered
 Resume file: None
 
 ---
