@@ -175,7 +175,7 @@ export function useReflection(db: DbInstance): UseReflectionResult {
     } finally {
       setSaving(false);
     }
-  }, [db, today, answers]);
+  }, [db, today, answers, syncEnabled]);
 
   // skip — close without saving, no penalty
   const skip = useCallback(() => {

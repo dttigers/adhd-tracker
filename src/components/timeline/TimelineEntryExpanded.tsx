@@ -3,6 +3,7 @@ import { AppText } from '../ui/AppText';
 import { Button } from '../ui/Button';
 import { SelectMoment } from '../../db/schema';
 import { getTagById } from '../../constants/tags';
+import { MOOD_EMOJI } from '../../constants/moodValence';
 
 interface TimelineEntryExpandedProps {
   moment: SelectMoment;
@@ -54,7 +55,7 @@ export function TimelineEntryExpanded({
       <View className="flex-row items-start px-4 pt-4 pb-2">
         {moment.mood ? (
           <AppText variant="body" className="text-2xl mr-3">
-            {moment.mood}
+            {MOOD_EMOJI[moment.mood] ?? moment.mood}
           </AppText>
         ) : null}
         <View className="flex-1">

@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 import { AppText } from '../ui/AppText';
 import { SelectMoment } from '../../db/schema';
+import { MOOD_EMOJI } from '../../constants/moodValence';
 
 interface TimelineEntryProps {
   moment: SelectMoment;
@@ -35,7 +36,7 @@ export function TimelineEntry({ moment, onPress, onLongPress }: TimelineEntryPro
           {/* Mood emoji on the left */}
           {moment.mood ? (
             <AppText variant="body" className="text-xl mr-3 mt-0.5">
-              {moment.mood}
+              {MOOD_EMOJI[moment.mood] ?? moment.mood}
             </AppText>
           ) : null}
 

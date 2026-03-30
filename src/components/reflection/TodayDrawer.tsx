@@ -8,6 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { AppText } from '@/src/components/ui/AppText';
 import { SelectMoment } from '@/src/db/schema';
+import { MOOD_EMOJI } from '@/src/constants/moodValence';
 
 interface TodayDrawerProps {
   moments: SelectMoment[];
@@ -140,7 +141,7 @@ function MomentSummaryRow({ moment }: { moment: SelectMoment }) {
       }}
     >
       {moment.mood ? (
-        <AppText style={{ fontSize: 16, lineHeight: 22 }}>{moment.mood}</AppText>
+        <AppText style={{ fontSize: 16, lineHeight: 22 }}>{MOOD_EMOJI[moment.mood] ?? moment.mood}</AppText>
       ) : null}
       <View style={{ flex: 1 }}>
         <AppText variant="caption" className="text-text-secondary leading-snug">
